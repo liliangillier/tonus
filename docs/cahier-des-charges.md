@@ -71,7 +71,7 @@ Règles proposées :
 3. **Gagner un joker** : 7 jours validés d’affilée sur une habitude quotidienne, ou 4 semaines réussies d’affilée sur une habitude hebdomadaire, donnent 1 joker de série. La réserve est commune à toutes les habitudes, avec un maximum de 3.
 4. **Utiliser un joker** : un jour raté consomme automatiquement un joker s’il en reste. La série est conservée mais n’augmente pas ce jour-là.
 5. **Sans joker** : la série retombe à 0, mais le record reste affiché.
-6. **Jokers sucrés** : 2 par semaine, renouvelés le lundi, non cumulables. Un plaisir sucré prévu et déclaré avec un joker valide quand même la journée « Sucre et grignotage ».
+6. **Jokers sucrés** : 2 par semaine, renouvelés le lundi, non cumulables. Un plaisir sucré prévu et déclaré avec un joker valide quand même la journée « Pas de sucre ». Il ne couvre pas un grignotage imprévu : « Pas de grignotage » et « Pas de sucre » ont chacune leur série.
 7. **Rattrapage** : on peut cocher la veille jusqu’à midi. Le bilan d’une journée (série, joker) n’est donc arrêté que le lendemain à midi.
 8. **Mode pause** : pour une maladie, une blessure ou des vacances, on met l’app en pause depuis les réglages. Les séries sont gelées, sans consommer de joker, 14 jours par an par défaut, réglable.
 
@@ -269,7 +269,14 @@ Le rodage sert à tester les règles de séries sans enjeu. Les dates de la V2 s
 
 | Sujet | Décision |
 | --- | --- |
-| Séries | Une série par habitude |
+| Séries | Une série par habitude. « Pas de grignotage imprévu » et « Pas de sucre » sont deux séries distinctes |
+| Joker sucré | Valide seulement « Pas de sucre », jamais un grignotage imprévu |
+| Gain de joker de série | Il faut 7 vrais jours validés d’affilée (ou 4 vraies semaines réussies) : un jour ou une semaine sauvé par un joker remet ce compteur à zéro, sans casser la série. Un joker gagné quand la réserve est à 3 est perdu |
+| Bilan hebdomadaire | Arrêté le lundi à 12:00, comme le bilan quotidien : une séance de dimanche peut être cochée jusqu’au lundi midi |
+| Jours de pause | 14 par année civile, remis à 14 le 1er janvier ; chaque jour de pause est décompté sur son année |
+| Semaine en partie en pause | Gainage au prorata : 3 × jours actifs / 7, arrondi au supérieur. Pesée et défi légume dus s’il reste au moins 4 jours actifs, sinon la semaine est gelée. Semaine entièrement en pause : gelée |
+| Anneau de l’écran Aujourd’hui | Compte légumes midi, légumes soir, pas de grignotage, pas de sucre, plus le gainage et la pesée seulement les jours où ils sont prévus (x/4 à x/6). Le volley n’y compte pas |
+| Sauvegarde chiffrée | Chiffrée sur le téléphone avec une phrase secrète choisie à la première sauvegarde ; le serveur ne la connaît jamais ; il faut la ressaisir pour restaurer sur un nouveau téléphone |
 | Jokers sucrés | 2 par semaine |
 | Tour de taille | Mesuré chaque semaine au mètre ruban, avec la pesée |
 | Volley | Ne compte pas comme gainage : les séances de gainage se font en dehors des entraînements |

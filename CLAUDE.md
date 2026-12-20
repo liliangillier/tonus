@@ -57,7 +57,17 @@ docker/       Dockerfile(s) et docker-compose.yml
   la série est conservée sans +1. Sans joker : série à 0, record conservé.
 - Jokers sucrés : 2 par semaine, remis à 2 le lundi, non cumulables. Un joker sucré
   déclaré valide la journée « pas de sucre ».
-- Mode pause : 14 jours par an par défaut (réglable). Séries gelées, aucun joker consommé.
+- Gain de joker : il faut 7 vrais jours validés (ou 4 vraies semaines) d'affilée. Un jour ou
+  une semaine sauvé par un joker remet ce compteur à 0 sans casser la série. Un joker gagné
+  quand la réserve est à 3 est perdu.
+- Bilan hebdomadaire arrêté le lundi à 12:00 (même rattrapage que les jours).
+- Mode pause : 14 jours par année civile par défaut (réglable). Séries gelées, aucun joker
+  consommé. Semaine en partie en pause : gainage au prorata (⌈3 × jours actifs / 7⌉),
+  pesée et défi légume dus seulement s'il reste au moins 4 jours actifs, sinon semaine gelée.
+- Anneau de l'écran Aujourd'hui : les 4 cases quotidiennes, plus gainage et pesée seulement
+  les jours où ils sont prévus (x/4 à x/6). Le volley n'y compte pas.
+- Sauvegarde (lot 6) chiffrée sur le téléphone avec une phrase secrète que le serveur ne
+  connaît jamais.
 - Le volley ne compte pas comme séance de gainage : c'est une case à part.
 - Progression des séances : tout « réussi » → +5 s de maintien ou +1 répétition à la
   prochaine séance du même type ; « trop dur » → la valeur ne bouge pas.
