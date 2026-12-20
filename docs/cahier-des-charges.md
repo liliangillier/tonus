@@ -277,6 +277,7 @@ Le rodage sert à tester les règles de séries sans enjeu. Les dates de la V2 s
 | Découpage | V1 le 1er janvier, V1.1 le 15 janvier |
 | Planification des menus | Depuis l’app, ou en le demandant à Claude via le serveur MCP Mealie |
 | Hébergement | Sur un domaine à toi, avec un backend qui relaie Mealie |
+| Domaine | `tonus.rataxes.fr`, en HTTPS. C’est aussi le domaine des passkeys : ne plus le changer une fois les passkeys enregistrées |
 | Mealie | Mise à jour de la v3.20.1 vers la dernière version 3.x avant le développement |
 | Authentification | Propre à l’app : passkey ou mot de passe, session longue |
 | Matériel | Élastiques, canapé et tapis de sol : les 8 exercices sont faisables tels quels |
@@ -287,7 +288,7 @@ Le rodage sert à tester les règles de séries sans enjeu. Les dates de la V2 s
 
 - [ ] Fitdays synchronise-t-il bien vers Health Connect ? À vérifier dans l’app Fitdays avant la V2.
 - [ ] Nom définitif de l’app (« Libéro » en attendant) ?
-- [ ] Quel nom de domaine pour l’app ?
+- [x] Quel nom de domaine pour l’app ? `tonus.rataxes.fr` (voir Décisions prises).
 - [ ] Stack V2 : Kotlin + Jetpack Compose (proposé) ou Flutter ?
 - [ ] Pour les courses : ta liste « jamais à acheter », tes basiques et tes préférences de marques.
 

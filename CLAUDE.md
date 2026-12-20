@@ -110,9 +110,9 @@ Un seul thème, clair. Valeurs reprises des maquettes :
 ## Variables d'environnement (serveur)
 
 ```
-APP_ORIGIN=https://<domaine-de-l-app>   # aussi le domaine des passkeys
+APP_ORIGIN=https://tonus.rataxes.fr     # aussi le domaine des passkeys : ne plus le changer
 APP_PASSWORD_HASH=       # pnpm --filter @libero/server hash-password
-MEALIE_URL=https://<ton-mealie>
+MEALIE_URL=https://mealie.rataxes.fr
 MEALIE_TOKEN=            # jeton d'un utilisateur Mealie dédié à l'app
 SESSION_SECRET=          # au moins 32 caractères
 VAPID_PUBLIC_KEY=
