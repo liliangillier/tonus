@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Progrès</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F6F9}
+a{color:#2F5FD0;text-decoration:none}a:hover{color:#1F48A8}
+button{font:inherit;color:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; background: #F4F6F9; color: #14213D; font-family: Inter, system-ui, sans-serif; position: relative; overflow: hidden; box-sizing: border-box">
+  <div style="padding: 14px 20px 0; display: flex; flex-direction: column; gap: 14px">
+
+    <div style="display: flex; align-items: center; justify-content: space-between; height: 56px">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 13px; font-weight: 500; color: #5B6B82">Depuis le 1er janvier</span>
+        <h1 style="margin: 0; font-family: Manrope, sans-serif; font-size: 28px; font-weight: 800; letter-spacing: -0.4px">Progrès</h1>
+      </div>
+      <span style="font-size: 12px; font-weight: 600; color: #5B6B82; background: #E9EEF5; padding: 4px 10px; border-radius: 999px">Données d'exemple</span>
+    </div>
+
+    <div style="background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; background: #F0F3F7; border-radius: 12px; padding: 4px">
+        <button onClick="{{showWeight}}" aria-pressed="{{isWeight}}" style="height: 34px; border-radius: 9px; border: 0; background: {{tabW}}; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: {{shadowW}}">Poids</button>
+        <button onClick="{{showWaist}}" aria-pressed="{{isWaist}}" style="height: 34px; border-radius: 9px; border: 0; background: {{tabT}}; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: {{shadowT}}">Tour de taille</button>
+      </div>
+      <div style="display: flex; align-items: baseline; justify-content: space-between">
+        <span style="font-family: Manrope, sans-serif; font-size: 30px; font-weight: 800">{{value}}<span style="font-size: 15px; font-weight: 600; color: #5B6B82"> {{unit}}</span></span>
+        <span style="font-size: 13px; font-weight: 600; color: #23805A; background: #E6F4EC; padding: 4px 10px; border-radius: 999px">{{delta}} en 8 semaines</span>
+      </div>
+      <svg viewBox="0 0 320 112" width="100%" role="img" aria-label="{{chartLabel}}">
+        <line x1="12" y1="10" x2="308" y2="10" stroke="#EEF1F5"/>
+        <line x1="12" y1="55" x2="308" y2="55" stroke="#EEF1F5"/>
+        <line x1="12" y1="100" x2="308" y2="100" stroke="#EEF1F5"/>
+        <polyline points="{{points}}" fill="none" stroke="#C9D2DE" stroke-width="2" stroke-linejoin="round"/>
+        <line x1="16" y1="{{trendA}}" x2="304" y2="{{trendB}}" stroke="#2F5FD0" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="304" cy="{{lastY}}" r="5" fill="#2F5FD0" stroke="#FFFFFF" stroke-width="2"/>
+      </svg>
+      <div style="display: flex; justify-content: space-between; font-size: 12px; color: #5B6B82">
+        <span>Il y a 8 semaines</span>
+        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 3px; border-radius: 2px; background: #2F5FD0"></span>Tendance</span>
+        <span>Cette semaine</span>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 0 4px">
+        <h2 style="margin: 0; font-size: 13px; font-weight: 600; color: #5B6B82">Séries</h2>
+        <span style="font-size: 12px; color: #5B6B82"><strong style="color: #2F5FD0">2 jokers</strong> en réserve sur 3</span>
+      </div>
+      <div style="background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 16px; overflow: hidden">
+        <sc-for list="{{streaks}}" as="s" hint-placeholder-count="5">
+          <div style="display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 4px 16px; border-top: {{s.divider}}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{s.color}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg>
+            <span style="flex: 1; font-size: 14px; font-weight: 600">{{s.label}}</span>
+            <span style="font-size: 12px; color: #5B6B82">record {{s.record}}</span>
+            <span style="width: 64px; text-align: right; font-family: Manrope, sans-serif; font-size: 16px; font-weight: 800">{{s.value}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 16px; display: flex; align-items: center; gap: 14px; padding: 12px 16px">
+      <span style="width: 40px; height: 40px; border-radius: 12px; background: #EAF0FC; display: flex; align-items: center; justify-content: center; flex: none">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F5FD0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>
+      </span>
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 15px; font-weight: 600">Planche : 45 s</span>
+        <span style="font-size: 12px; color: #5B6B82">+15 s depuis la première séance · 6 séances faites</span>
+      </span>
+    </div>
+  </div>
+
+  <nav style="position: absolute; left: 0; right: 0; bottom: 0; height: 72px; background: #FFFFFF; border-top: 1px solid #E3E8EF; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding-bottom: 10px; box-sizing: border-box">
+    <a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 500; color: #5B6B82">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Aujourd'hui</a>
+    <a href="Menus.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 500; color: #5B6B82">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M5 3v4a2 2 0 004 0V3M7 11v10M17 21V3c-2 1-3 4-3 7h3"/></svg>Menus</a>
+    <a href="Seance.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 500; color: #5B6B82">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M4 11h16M12 7v7l-4 7M12 14l4 7"/></svg>Entraînement</a>
+    <a href="Progres.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 600; color: #2F5FD0">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progrès</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const waist = this.state.metric === 'waist';
+    const w = [79.6, 79.4, 79.5, 79.1, 78.9, 79.0, 78.6, 78.4];
+    const t = [89.5, 89.4, 89.0, 89.1, 88.6, 88.5, 88.2, 88.0];
+    const data = waist ? t : w, top = waist ? 90 : 80, span = waist ? 2.5 : 2;
+    const y = (v) => (10 + (top - v) / span * 90).toFixed(1);
+    const points = data.map((v, i) => (16 + i * 41.1).toFixed(1) + ',' + y(v)).join(' ');
+    const n = data.length, xs = data.map((_, i) => i), mx = (n - 1) / 2, my = data.reduce((a, b) => a + b) / n;
+    const slope = xs.reduce((a, i) => a + (i - mx) * (data[i] - my), 0) / xs.reduce((a, i) => a + (i - mx) * (i - mx), 0);
+    const fit = (i) => my + slope * (i - mx);
+    const on = 'rgba(20,33,61,.08) 0 1px 2px';
+    const streaks = [
+      { label: 'Légumes', value: '12 j', record: '12 j', color: '#2F9E6B' },
+      { label: 'Pas de grignotage', value: '5 j', record: '9 j', color: '#2F9E6B' },
+      { label: 'Pas de sucre', value: '3 j', record: '7 j', color: '#C26A24' },
+      { label: 'Gainage', value: '2 sem.', record: '2 sem.', color: '#2F5FD0' },
+      { label: 'Pesée', value: '2 sem.', record: '2 sem.', color: '#2F5FD0' }
+    ].map((s, i) => Object.assign(s, { divider: i === 0 ? '0' : '1px solid #EEF1F5' }));
+    return {
+      isWeight: !waist, isWaist: waist,
+      tabW: waist ? 'transparent' : '#FFFFFF', tabT: waist ? '#FFFFFF' : 'transparent',
+      shadowW: waist ? 'none' : on, shadowT: waist ? on : 'none',
+      showWeight: () => this.setState({ metric: 'weight' }),
+      showWaist: () => this.setState({ metric: 'waist' }),
+      value: (waist ? '88' : '78,4'), unit: waist ? 'cm' : 'kg',
+      delta: waist ? '−1,5 cm' : '−1,2 kg',
+      chartLabel: waist ? 'Tour de taille sur 8 semaines, tendance à la baisse' : 'Poids sur 8 semaines, tendance à la baisse',
+      points, trendA: y(fit(0)), trendB: y(fit(n - 1)), lastY: y(fit(n - 1)),
+      streaks
+    };
+  }
+}
+</script>
+</body>
+</html>

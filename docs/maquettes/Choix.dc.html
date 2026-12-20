@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Choisir une recette</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F6F9}
+a{color:#2F5FD0;text-decoration:none}a:hover{color:#1F48A8}
+button,input{font:inherit;color:inherit}
+input::placeholder{color:#6B7A90}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; background: #F4F6F9; color: #14213D; font-family: Inter, system-ui, sans-serif; position: relative; overflow: hidden; box-sizing: border-box">
+  <div style="padding: 14px 20px 0; display: flex; flex-direction: column; gap: 14px">
+
+    <div style="display: flex; align-items: center; gap: 12px; height: 56px">
+      <a href="Menus.dc.html" aria-label="Retour aux menus" style="width: 44px; height: 44px; border-radius: 50%; background: #FFFFFF; border: 1px solid #E3E8EF; display: flex; align-items: center; justify-content: center; color: #14213D; flex: none; box-sizing: border-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+      </a>
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 13px; font-weight: 500; color: #5B6B82">Dîner · mercredi 7 janvier</span>
+        <h1 style="margin: 0; font-family: Manrope, sans-serif; font-size: 22px; font-weight: 800">Choisir une recette</h1>
+      </div>
+    </div>
+
+    <label style="display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 14px; background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 12px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B6B82" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+      <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Rechercher dans tes recettes Mealie</span>
+      <input type="search" placeholder="Rechercher dans tes recettes Mealie" style="flex: 1; border: 0; outline: none; background: transparent; font-size: 15px; min-width: 0">
+    </label>
+
+    <div style="display: flex; gap: 8px; flex-wrap: wrap">
+      <sc-for list="{{chips}}" as="c" hint-placeholder-count="4">
+        <button onClick="{{c.toggle}}" aria-pressed="{{c.on}}" style="height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.ink}}; font-size: 13px; font-weight: 600; cursor: pointer">{{c.label}}</button>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <h2 style="margin: 0; padding-left: 4px; font-size: 13px; font-weight: 600; color: #5B6B82">{{countLabel}}</h2>
+      <div style="background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 16px; overflow: hidden">
+        <sc-for list="{{recipes}}" as="r" hint-placeholder-count="5">
+          <button onClick="{{r.pick}}" aria-pressed="{{r.selected}}" style="width: 100%; display: flex; align-items: center; gap: 14px; min-height: 72px; padding: 10px 14px 10px 16px; border: 0; border-top: {{r.divider}}; background: {{r.rowBg}}; text-align: left; cursor: pointer; box-sizing: border-box">
+            <span style="width: 48px; height: 48px; border-radius: 12px; background: {{r.thumb}}; display: flex; align-items: center; justify-content: center; flex: none">
+              <svg width="24" height="24" viewBox="0 0 64 64" fill="none" stroke="{{r.ink}}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 30h48c0 13-10.7 22-24 22S8 43 8 30z"/><path d="M22 30c0-6 4-10 9-10M34 30c1-7 6-11 12-10"/></svg>
+            </span>
+            <span style="flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0">
+              <span style="font-size: 15px; font-weight: 600; line-height: 1.3">{{r.title}}</span>
+              <span style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap">
+                <span style="font-size: 12px; color: #5B6B82">{{r.time}}</span>
+                <sc-for list="{{r.badges}}" as="b" hint-placeholder-count="1">
+                  <span style="font-size: 11px; font-weight: 600; color: {{b.color}}; background: {{b.bg}}; padding: 2px 8px; border-radius: 999px">{{b.label}}</span>
+                </sc-for>
+              </span>
+            </span>
+            <span style="width: 24px; height: 24px; border-radius: 50%; box-sizing: border-box; border: {{r.ring}}; background: {{r.fill}}; display: flex; align-items: center; justify-content: center; flex: none">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            </span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 20px 24px; background: #FFFFFF; border-top: 1px solid #E3E8EF; display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 13px; text-align: center; color: {{hintInk}}">{{hint}}</span>
+    <button style="height: 52px; border-radius: 14px; border: 0; background: {{ctaBg}}; color: {{ctaInk}}; font-size: 15px; font-weight: 700; cursor: pointer">Ajouter au planning</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const G = ['#E6F4EC', '#2F9E6B'], B = ['#EAF0FC', '#2F5FD0'], O = ['#FDF0E5', '#C26A24'], N = ['#EEF1F5', '#8A97AB'];
+    const all = [
+      { id: 1, title: 'Poêlée de betteraves et feta', time: '20 min', mins: 20, tags: ['leg', 'defi'], c: O },
+      { id: 2, title: 'Poulet au citron et fenouil rôti', time: '35 min', mins: 35, tags: ['leg', 'pro'], c: G },
+      { id: 3, title: 'Saumon, brocoli et riz complet', time: '25 min', mins: 25, tags: ['leg', 'pro'], c: B },
+      { id: 4, title: 'Velouté de potiron', time: '30 min', mins: 30, tags: ['leg'], c: O },
+      { id: 5, title: 'Chili sin carne', time: '40 min', mins: 40, tags: ['leg', 'pro'], c: G },
+      { id: 6, title: 'Pâtes à la carbonara', time: '20 min', mins: 20, tags: [], c: N }
+    ];
+    const BADGE = {
+      leg: { label: 'Légumes', color: '#23805A', bg: '#E6F4EC' },
+      pro: { label: 'Protéines', color: '#2F5FD0', bg: '#EAF0FC' },
+      defi: { label: 'Défi légume', color: '#A9561A', bg: '#FDF0E5' }
+    };
+    const f = this.state.f || { leg: true };
+    const sel = this.state.sel ?? 0;
+    const defs = [['leg', 'Légumes'], ['defi', 'Défi légume'], ['pro', 'Protéines'], ['quick', 'Rapide']];
+    const chips = defs.map(([k, label]) => ({
+      label, on: !!f[k],
+      bg: f[k] ? '#2F5FD0' : '#FFFFFF', ink: f[k] ? '#FFFFFF' : '#14213D', border: f[k] ? '#2F5FD0' : '#D5DCE6',
+      toggle: () => this.setState({ f: Object.assign({}, f, { [k]: !f[k] }) })
+    }));
+    const ok = (r) => ['leg', 'defi', 'pro'].every((k) => !f[k] || r.tags.indexOf(k) >= 0) && (!f.quick || r.mins < 30);
+    const list = all.filter(ok);
+    const recipes = list.map((r, i) => ({
+      title: r.title, time: r.time, thumb: r.c[0], ink: r.c[1],
+      badges: r.tags.map((t) => BADGE[t]), selected: r.id === sel,
+      divider: i === 0 ? '0' : '1px solid #EEF1F5',
+      rowBg: r.id === sel ? '#F5F8FE' : '#FFFFFF',
+      ring: r.id === sel ? '0' : '2px solid #C9D2DE', fill: r.id === sel ? '#2F5FD0' : 'transparent',
+      pick: () => this.setState({ sel: r.id === sel ? 0 : r.id })
+    }));
+    const chosen = all.find((r) => r.id === sel);
+    const veg = chosen && chosen.tags.indexOf('leg') >= 0;
+    return {
+      chips, recipes,
+      countLabel: list.length + (list.length > 1 ? ' recettes' : ' recette') + ' dans ton Mealie',
+      hint: !chosen ? 'Choisis une recette pour ce repas' : (veg ? 'Ce repas comptera pour ton habitude légumes' : 'Ce repas ne compte pas pour les légumes'),
+      hintInk: chosen && veg ? '#23805A' : '#5B6B82',
+      ctaBg: chosen ? '#2F5FD0' : '#E3E8EF', ctaInk: chosen ? '#FFFFFF' : '#6B7A90'
+    };
+  }
+}
+</script>
+</body>
+</html>

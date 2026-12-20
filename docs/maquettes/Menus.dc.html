@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Menus de la semaine</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F6F9}
+a{color:#2F5FD0;text-decoration:none}a:hover{color:#1F48A8}
+button{font:inherit;color:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; background: #F4F6F9; color: #14213D; font-family: Inter, system-ui, sans-serif; position: relative; overflow: hidden; box-sizing: border-box">
+  <div style="padding: 16px 20px 0; display: flex; flex-direction: column; gap: 18px">
+
+    <div style="display: flex; align-items: center; justify-content: space-between; height: 56px">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 13px; font-weight: 500; color: #5B6B82">Semaine du 5 au 11 janvier</span>
+        <h1 style="margin: 0; font-family: Manrope, sans-serif; font-size: 28px; font-weight: 800; letter-spacing: -0.4px">Menus</h1>
+      </div>
+    </div>
+
+    <div style="background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <span style="font-size: 15px; font-weight: 600">{{vegCount}} repas sur 14 avec légumes</span>
+        <span style="font-size: 13px; font-weight: 600; color: #23805A">{{vegPct}}</span>
+      </div>
+      <div style="height: 6px; border-radius: 999px; background: #E9EEF5; overflow: hidden">
+        <div style="height: 6px; border-radius: 999px; background: #2F9E6B; width: {{vegPct}}"></div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #5B6B82">
+        <span style="width: 8px; height: 8px; border-radius: 50%; background: #E8833A"></span>Défi légume de la semaine : <strong style="color: #14213D; font-weight: 600">betterave</strong>
+      </div>
+    </div>
+
+    <div style="background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 16px; padding: 8px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px">
+      <sc-for list="{{days}}" as="day" hint-placeholder-count="7">
+        <button onClick="{{day.pick}}" aria-pressed="{{day.selected}}" style="height: 56px; border-radius: 12px; border: 0; background: {{day.bg}}; color: {{day.ink}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; cursor: pointer; padding: 0">
+          <span style="font-size: 11px; font-weight: 600; opacity: .85">{{day.short}}</span>
+          <span style="font-family: Manrope, sans-serif; font-size: 17px; font-weight: 800">{{day.num}}</span>
+        </button>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <h2 style="margin: 0; padding-left: 4px; font-size: 13px; font-weight: 600; color: #5B6B82">{{dayTitle}}</h2>
+      <div style="background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 16px; overflow: hidden">
+        <sc-for list="{{meals}}" as="meal" hint-placeholder-count="2">
+          <div style="display: flex; align-items: center; gap: 14px; min-height: 88px; padding: 12px 14px 12px 16px; box-sizing: border-box; border-top: {{meal.divider}}">
+            <span style="width: 56px; height: 56px; border-radius: 14px; background: {{meal.thumbBg}}; border: {{meal.thumbBorder}}; box-sizing: border-box; display: flex; align-items: center; justify-content: center; flex: none">
+              <sc-if value="{{meal.isEmpty}}" hint-placeholder-val="{{ false }}">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F5FD0" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              </sc-if>
+              <sc-if value="{{meal.isFilled}}" hint-placeholder-val="{{ true }}">
+                <svg width="28" height="28" viewBox="0 0 64 64" fill="none" stroke="{{meal.thumbInk}}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 30h48c0 13-10.7 22-24 22S8 43 8 30z"/><path d="M22 30c0-6 4-10 9-10M34 30c1-7 6-11 12-10"/></svg>
+              </sc-if>
+            </span>
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0">
+              <span style="font-size: 12px; font-weight: 600; color: #5B6B82">{{meal.slot}}</span>
+              <sc-if value="{{meal.isFilled}}" hint-placeholder-val="{{ true }}"><span style="font-size: 15px; font-weight: 600; line-height: 1.3">{{meal.title}}</span></sc-if>
+              <sc-if value="{{meal.isEmpty}}" hint-placeholder-val="{{ false }}"><a href="Choix.dc.html" style="font-size: 15px; font-weight: 600; line-height: 1.3">Choisir une recette</a></sc-if>
+              <div style="display: flex; gap: 6px; flex-wrap: wrap">
+                <sc-for list="{{meal.badges}}" as="b" hint-placeholder-count="1">
+                  <span style="font-size: 11px; font-weight: 600; color: {{b.color}}; background: {{b.bg}}; padding: 2px 8px; border-radius: 999px">{{b.label}}</span>
+                </sc-for>
+              </div>
+            </div>
+            <sc-if value="{{meal.isRecipe}}" hint-placeholder-val="{{ true }}">
+              <button onClick="{{meal.cook}}" aria-pressed="{{meal.done}}" aria-label="{{meal.cookLabel}}" style="width: 44px; height: 44px; border-radius: 50%; border: {{meal.cookBorder}}; background: {{meal.cookBg}}; display: flex; align-items: center; justify-content: center; cursor: pointer; flex: none; padding: 0; box-sizing: border-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{meal.cookInk}}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+              </button>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+      <button style="height: 44px; border-radius: 12px; border: 1px solid #C9D6F3; background: #EEF3FD; color: #2F5FD0; font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>
+        Compléter la semaine avec Claude</button>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <h2 style="margin: 0; padding-left: 4px; font-size: 13px; font-weight: 600; color: #5B6B82">Courses</h2>
+      <div style="background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 16px; display: flex; align-items: center; gap: 14px; padding: 12px 14px 12px 16px">
+        <span style="width: 40px; height: 40px; border-radius: 12px; background: #EEF3FD; display: flex; align-items: center; justify-content: center; flex: none">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F5FD0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg>
+        </span>
+        <span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 15px; font-weight: 600">Liste de la semaine</span>
+          <span style="font-size: 12px; color: #5B6B82">Depuis Mealie · à valider avant le panier Carrefour</span>
+        </span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A97AB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <nav style="position: absolute; left: 0; right: 0; bottom: 0; height: 72px; background: #FFFFFF; border-top: 1px solid #E3E8EF; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding-bottom: 10px; box-sizing: border-box">
+    <a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 500; color: #5B6B82">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Aujourd'hui</a>
+    <a href="Menus.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 600; color: #2F5FD0">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M5 3v4a2 2 0 004 0V3M7 11v10M17 21V3c-2 1-3 4-3 7h3"/></svg>Menus</a>
+    <a href="Seance.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 500; color: #5B6B82">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M4 11h16M12 7v7l-4 7M12 14l4 7"/></svg>Entraînement</a>
+    <a href="Progres.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 500; color: #5B6B82">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progrès</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const R = (title, tags, bg, ink) => ({ kind: 'recipe', title, tags, bg, ink });
+    const N = (title) => ({ kind: 'note', title });
+    const E = { kind: 'empty' };
+    const G = '#E6F4EC', g = '#2F9E6B', B = '#EAF0FC', b = '#2F5FD0', O = '#FDF0E5', o = '#C26A24';
+    const week = [
+      { short: 'Lun', num: 5, label: 'Lundi 5 janvier', m: [R('Buddha bowl quinoa et patate douce', ['leg', 'pro'], G, g), R('Omelette aux courgettes', ['leg', 'pro'], B, b)] },
+      { short: 'Mar', num: 6, label: 'Mardi 6 janvier', m: [N('Restes du buddha bowl'), R('Poulet rôti et haricots verts', ['leg', 'pro'], G, g)] },
+      { short: 'Mer', num: 7, label: 'Mercredi 7 janvier', m: [R('Salade de lentilles et betterave', ['leg', 'defi'], O, o), E] },
+      { short: 'Jeu', num: 8, label: 'Jeudi 8 janvier', m: [R('Curry de pois chiches et épinards', ['leg'], G, g), R('Pâtes complètes et brocoli', ['leg'], B, b)] },
+      { short: 'Ven', num: 9, label: 'Vendredi 9 janvier', m: [E, N('Resto avec l’équipe de volley')] },
+      { short: 'Sam', num: 10, label: 'Samedi 10 janvier', m: [R('Soupe de potiron', ['leg'], O, o), R('Pizza maison aux légumes', ['leg'], G, g)] },
+      { short: 'Dim', num: 11, label: 'Dimanche 11 janvier', m: [E, E] }
+    ];
+    const BADGE = {
+      leg: { label: 'Légumes', color: '#23805A', bg: '#E6F4EC' },
+      pro: { label: 'Protéines', color: '#2F5FD0', bg: '#EAF0FC' },
+      defi: { label: 'Défi légume', color: '#A9561A', bg: '#FDF0E5' }
+    };
+    const sel = this.state.day ?? 2;
+    const cooked = this.state.cooked || {};
+    const hasVeg = (x) => x.kind === 'recipe' && x.tags.indexOf('leg') >= 0;
+    let vegCount = 0;
+    week.forEach((d) => d.m.forEach((x) => { if (hasVeg(x)) vegCount++; }));
+    const days = week.map((d, i) => ({
+      short: d.short, num: d.num, selected: i === sel,
+      bg: i === sel ? '#2F5FD0' : 'transparent', ink: i === sel ? '#FFFFFF' : '#14213D',
+      pick: () => this.setState({ day: i })
+    }));
+    const slots = ['Déjeuner · 12 h 30', 'Dîner · 19 h 30'];
+    const meals = week[sel].m.map((x, j) => {
+      const key = sel + '-' + j, done = !!cooked[key];
+      const empty = x.kind === 'empty', note = x.kind === 'note';
+      return {
+        slot: note ? slots[j] + ' · note' : slots[j],
+        title: empty ? 'Choisir une recette' : x.title,
+        titleInk: empty ? '#2F5FD0' : '#14213D',
+        isEmpty: empty, isFilled: !empty, isRecipe: x.kind === 'recipe', done,
+        divider: j === 0 ? '0' : '1px solid #EEF1F5',
+        thumbBg: empty ? '#FFFFFF' : (note ? '#EEF1F5' : x.bg),
+        thumbBorder: empty ? '1.5px dashed #9DB3E6' : '0',
+        thumbInk: note ? '#8A97AB' : (x.ink || '#8A97AB'),
+        badges: (x.tags || []).map((t) => BADGE[t]),
+        cookLabel: done ? 'Recette cuisinée' : 'Marquer comme cuisinée',
+        cookBg: done ? '#2F9E6B' : '#FFFFFF', cookInk: done ? '#FFFFFF' : '#8A97AB',
+        cookBorder: done ? '0' : '1.5px solid #C9D2DE',
+        cook: () => this.setState({ cooked: Object.assign({}, cooked, { [key]: !done }) })
+      };
+    });
+    return { days, meals, vegCount, vegPct: Math.round(vegCount / 14 * 100) + '%', dayTitle: week[sel].label };
+  }
+}
+</script>
+</body>
+</html>

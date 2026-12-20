@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Aujourd'hui</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F6F9}
+a{color:#2F5FD0;text-decoration:none}a:hover{color:#1F48A8}
+button{font:inherit;color:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; background: #F4F6F9; color: #14213D; font-family: Inter, system-ui, sans-serif; position: relative; overflow: hidden; box-sizing: border-box">
+  <div style="padding: 14px 20px 0; display: flex; flex-direction: column; gap: 14px">
+
+    <div style="display: flex; align-items: center; justify-content: space-between; height: 56px">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 13px; font-weight: 500; color: #5B6B82">Dimanche 4 janvier</span>
+        <h1 style="margin: 0; font-family: Manrope, sans-serif; font-size: 28px; font-weight: 800; letter-spacing: -0.4px">Aujourd'hui</h1>
+      </div>
+      <a href="Reglages.dc.html" aria-label="Réglages" style="width: 44px; height: 44px; border-radius: 50%; background: #FFFFFF; border: 1px solid #E3E8EF; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #14213D">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>
+      </a>
+    </div>
+
+    <div style="background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 16px; overflow: hidden">
+      <div style="display: flex; align-items: center; gap: 16px; padding: 14px 16px">
+        <svg width="56" height="56" viewBox="0 0 56 56" role="img" aria-label="{{done}} cases sur 6">
+          <circle cx="28" cy="28" r="23" fill="none" stroke="#E9EEF5" stroke-width="6"/>
+          <circle cx="28" cy="28" r="23" fill="none" stroke="#2F9E6B" stroke-width="6" stroke-linecap="round" stroke-dasharray="{{dash}}" transform="rotate(-90 28 28)"/>
+          <text x="28" y="33" text-anchor="middle" font-family="Manrope, sans-serif" font-size="15" font-weight="800" fill="#14213D">{{done}}/6</text>
+        </svg>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 3px">
+          <span style="font-size: 16px; font-weight: 600">Journée en cours</span>
+          <span style="font-size: 13px; color: #5B6B82">Bilan demain à midi</span>
+          <span style="display: flex; align-items: center; gap: 12px; margin-top: 4px; font-size: 12px; color: #5B6B82">
+            <span style="display: flex; align-items: center; gap: 4px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2F5FD0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg><strong style="color: #14213D">2</strong> jokers série</span>
+            <span style="display: flex; align-items: center; gap: 4px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#C26A24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M7 12L3 9v6zM17 12l4-3v6z"/></svg><strong style="color: #14213D">{{sugarLeft}}</strong> sucrés</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <h2 style="margin: 0; padding-left: 4px; font-size: 13px; font-weight: 600; color: #5B6B82">Alimentation</h2>
+      <div style="background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 16px; overflow: hidden">
+        <sc-for list="{{food}}" as="item" hint-placeholder-count="4">
+          <div style="display: flex; align-items: center; border-top: {{item.divider}}; padding-right: 12px">
+            <button onClick="{{item.toggle}}" aria-pressed="{{item.checked}}" style="flex: 1; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px 0 6px 16px; border: 0; background: none; text-align: left; cursor: pointer">
+              <span style="width: 24px; height: 24px; border-radius: 50%; box-sizing: border-box; border: {{item.ring}}; background: {{item.fill}}; display: flex; align-items: center; justify-content: center; flex: none">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+              </span>
+              <span style="display: flex; flex-direction: column; gap: 1px">
+                <span style="font-size: 15px; font-weight: 600">{{item.label}}</span>
+                <span style="font-size: 12px; color: #5B6B82">{{item.sub}}</span>
+              </span>
+            </button>
+            <sc-if value="{{item.showJoker}}" hint-placeholder-val="{{ false }}">
+              <button onClick="{{item.useJoker}}" style="flex: none; height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid #F0C9A6; background: {{jokerBg}}; color: #A9561A; font-size: 12px; font-weight: 600; cursor: pointer">{{jokerLabel}}</button>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <h2 style="margin: 0; padding-left: 4px; font-size: 13px; font-weight: 600; color: #5B6B82">Sport</h2>
+      <div style="background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 16px; overflow: hidden">
+        <div style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 12px 6px 16px">
+          <span style="width: 24px; height: 24px; border-radius: 50%; border: 2px solid #C9D2DE; box-sizing: border-box; flex: none"></span>
+          <span style="flex: 1; display: flex; flex-direction: column; gap: 1px">
+            <span style="font-size: 15px; font-weight: 600">Gainage · séance A</span>
+            <span style="font-size: 12px; color: #5B6B82">18 min · 2e de la semaine</span>
+          </span>
+          <a href="Seance.dc.html" style="flex: none; height: 36px; padding: 0 14px; border-radius: 999px; background: #2F5FD0; color: #FFFFFF; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Démarrer</a>
+        </div>
+        <div style="display: flex; align-items: center; border-top: 1px solid #EEF1F5">
+          <button onClick="{{toggleVolley}}" aria-pressed="{{volley}}" style="flex: 1; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px 16px; border: 0; background: none; text-align: left; cursor: pointer">
+            <span style="width: 24px; height: 24px; border-radius: 50%; box-sizing: border-box; border: {{volleyRing}}; background: {{volleyFill}}; display: flex; align-items: center; justify-content: center; flex: none">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            </span>
+            <span style="display: flex; flex-direction: column; gap: 1px">
+              <span style="font-size: 15px; font-weight: 600">Volley</span>
+              <span style="font-size: 12px; color: #5B6B82">Entraînement à 20 h</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 0 4px">
+        <h2 style="margin: 0; font-size: 13px; font-weight: 600; color: #5B6B82">Au menu</h2>
+        <a href="Menus.dc.html" style="font-size: 13px; font-weight: 600">Voir la semaine</a>
+      </div>
+      <div style="background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 16px; overflow: hidden">
+        <div style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 4px 16px">
+          <span style="width: 62px; font-size: 12px; font-weight: 600; color: #5B6B82">Déjeuner</span>
+          <span style="flex: 1; font-size: 14px; font-weight: 600">Curry pois chiches et épinards</span>
+          <span style="width: 8px; height: 8px; border-radius: 50%; background: #2F9E6B" aria-label="Légumes" role="img"></span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 4px 16px; border-top: 1px solid #EEF1F5">
+          <span style="width: 62px; font-size: 12px; font-weight: 600; color: #5B6B82">Dîner</span>
+          <span style="flex: 1; font-size: 14px; font-weight: 600">Saumon et fenouil rôti</span>
+          <span style="width: 8px; height: 8px; border-radius: 50%; background: #2F9E6B" aria-label="Légumes" role="img"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav style="position: absolute; left: 0; right: 0; bottom: 0; height: 72px; background: #FFFFFF; border-top: 1px solid #E3E8EF; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding-bottom: 10px; box-sizing: border-box">
+    <a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 600; color: #2F5FD0">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Aujourd'hui</a>
+    <a href="Menus.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 500; color: #5B6B82">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M5 3v4a2 2 0 004 0V3M7 11v10M17 21V3c-2 1-3 4-3 7h3"/></svg>Menus</a>
+    <a href="Seance.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 500; color: #5B6B82">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M4 11h16M12 7v7l-4 7M12 14l4 7"/></svg>Entraînement</a>
+    <a href="Progres.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 500; color: #5B6B82">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progrès</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const c = this.state.checks || { lm: true, ls: false, gr: true, su: false, vo: false };
+    const joker = !!this.state.joker;
+    const set = (id) => () => this.setState({ checks: Object.assign({}, c, { [id]: !c[id] }) });
+    const on = (id) => id === 'su' ? (c.su || joker) : !!c[id];
+    const look = (v) => ({ ring: v ? '0' : '2px solid #C9D2DE', fill: v ? '#2F9E6B' : 'transparent' });
+    const rows = [
+      { id: 'lm', label: 'Légumes au déjeuner', sub: 'Série de 12 jours' },
+      { id: 'ls', label: 'Légumes au dîner', sub: 'Saumon et fenouil rôti prévu' },
+      { id: 'gr', label: 'Pas de grignotage imprévu', sub: 'Série de 5 jours' },
+      { id: 'su', label: 'Pas de sucre', sub: joker ? 'Validé avec un joker sucré' : 'Un écart prévu ? Utilise un joker', showJoker: true }
+    ];
+    const food = rows.map((r, i) => Object.assign({
+      label: r.label, sub: r.sub, showJoker: !!r.showJoker, checked: on(r.id),
+      divider: i === 0 ? '0' : '1px solid #EEF1F5',
+      toggle: set(r.id), useJoker: () => this.setState({ joker: !joker })
+    }, look(on(r.id))));
+    const done = ['lm', 'ls', 'gr', 'su', 'vo'].filter(on).length;
+    const C = 2 * Math.PI * 23;
+    const v = look(on('vo'));
+    return {
+      food, done,
+      dash: (C * done / 6).toFixed(1) + ' ' + C.toFixed(1),
+      sugarLeft: joker ? '1/2' : '2/2',
+      jokerBg: joker ? '#FDF0E5' : '#FFFFFF',
+      jokerLabel: joker ? 'Joker utilisé' : 'Joker',
+      volley: on('vo'), volleyRing: v.ring, volleyFill: v.fill,
+      toggleVolley: set('vo')
+    };
+  }
+}
+</script>
+</body>
+</html>
