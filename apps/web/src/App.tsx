@@ -3,20 +3,16 @@ import { LoginScreen } from './auth/LoginScreen';
 import { checkSession, registerPasskey, type SessionState } from './auth/session';
 import { useNow } from './data/useNow';
 import { TodayScreen } from './today/TodayScreen';
+import { TrainingFlow, type TrainingRoute } from './training/TrainingFlow';
 import { TabBar, type Tab } from './ui/TabBar';
 
-type OtherTab = Exclude<Tab, 'today'>;
+type OtherTab = Exclude<Tab, 'today' | 'training'>;
 
 const PLACEHOLDERS: Record<OtherTab, { heading: string; title: string; sub: string }> = {
   menus: {
     heading: 'Menus',
     title: 'Les menus arrivent le 15 janvier',
     sub: 'La semaine de repas depuis Mealie.',
-  },
-  training: {
-    heading: 'Entraînement',
-    title: 'Les séances arrivent bientôt',
-    sub: 'Séances A, B et C guidées.',
   },
   progress: {
     heading: 'Progrès',
@@ -72,6 +68,7 @@ function PasskeyPrompt({ onDone }: { onDone: () => void }) {
 export function App() {
   const [session, setSession] = useState<SessionState>();
   const [tab, setTab] = useState<Tab>('today');
+  const [training, setTraining] = useState<TrainingRoute>({ view: 'home' });
   const now = useNow();
 
   const refresh = () => {
@@ -82,16 +79,39 @@ export function App() {
   if (!session) return null;
   if (!session.signedIn) return <LoginScreen onSignedIn={refresh} />;
 
+  const openTab = (next: Tab) => {
+    // Leaving a finished session behind: the Training tab opens on its list again.
+    if (next === 'training' && training.view === 'done') setTraining({ view: 'home' });
+    setTab(next);
+  };
+  // A running session takes the whole screen.
+  const immersive = tab === 'training' && training.view === 'run';
+
   return (
     <>
-      {tab === 'today' ? (
-        <TodayScreen now={now} onStartTraining={() => setTab('training')}>
+      {tab === 'today' && (
+        <TodayScreen
+          now={now}
+          onStartTraining={(sessionType) => {
+            setTraining({ view: 'setup', session: sessionType });
+            setTab('training');
+          }}
+        >
           {session.passkeys === 0 && <PasskeyPrompt onDone={refresh} />}
         </TodayScreen>
-      ) : (
-        <Placeholder tab={tab} />
       )}
-      <TabBar current={tab} onChange={setTab} />
+      {tab === 'training' && (
+        <TrainingFlow
+          route={training}
+          onNavigate={setTraining}
+          onDone={() => {
+            setTraining({ view: 'home' });
+            setTab('today');
+          }}
+        />
+      )}
+      {tab !== 'today' && tab !== 'training' && <Placeholder tab={tab} />}
+      {!immersive && <TabBar current={tab} onChange={openTab} />}
     </>
   );
 }

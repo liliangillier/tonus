@@ -20,10 +20,10 @@ export type CheckInRow = CheckIn & { id?: number; recordedAt: string };
 export type WeighingRow = Weighing & { id?: number; recordedAt: string };
 export type PauseRow = Pause & { id?: number };
 export type SessionRow = CompletedSession & { id?: number; completedAt: string };
-export interface MetaRow {
-  key: 'settings';
-  value: Settings;
-}
+export type MetaRow =
+  | { key: 'settings'; value: Settings }
+  /** Starting values of the exercises, set at the first session of each type. */
+  | { key: 'trainingStart'; value: Record<string, number> };
 
 export class TonusDb extends Dexie {
   checkIns!: EntityTable<CheckInRow, 'id'>;

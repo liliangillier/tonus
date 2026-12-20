@@ -12,6 +12,7 @@ import {
   weekProgress,
   type CheckItem,
   type LocalDate,
+  type SessionType,
 } from '@tonus/core';
 import { useMemo, useState, type ReactNode } from 'react';
 import { setCheck, useCoreInput, useSessions } from '../data/store';
@@ -40,7 +41,7 @@ export function TodayScreen({
   children,
 }: {
   now: Date;
-  onStartTraining: () => void;
+  onStartTraining: (session: SessionType) => void;
   children?: ReactNode;
 }) {
   const input = useCoreInput();
@@ -78,6 +79,7 @@ export function TodayScreen({
   const challengeHere = index.isChecked(date, 'vegChallenge');
   const coreTarget = week.core.target;
   const corePlanned = input.settings.coreDays.includes(isoWeekday(date));
+  const suggested = suggestNextSession(sessions ?? [], date);
 
   return (
     <main className="screen">
@@ -185,7 +187,7 @@ export function TodayScreen({
         <h2 className="group-title">Sport</h2>
         <div className="card">
           <CheckRow
-            label={`Gainage · séance ${suggestNextSession(sessions ?? [], date)}`}
+            label={`Gainage · séance ${suggested}`}
             sub={
               coreTarget === null
                 ? 'Semaine en pause'
@@ -195,7 +197,11 @@ export function TodayScreen({
             onToggle={toggle('core')}
             trailing={
               !isYesterday && (
-                <button type="button" className="pill pill-primary" onClick={onStartTraining}>
+                <button
+                  type="button"
+                  className="pill pill-primary"
+                  onClick={() => onStartTraining(suggested)}
+                >
                   <PlayIcon />
                   Démarrer
                 </button>

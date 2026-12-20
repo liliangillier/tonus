@@ -3,6 +3,7 @@ import {
   isEditable,
   todayInParis,
   type CheckItem,
+  type CompletedSession,
   type CoreInput,
   type LocalDate,
 } from '@tonus/core';
@@ -19,7 +20,10 @@ export function useCoreInput(): CoreInput | undefined {
       db.pauses.toArray(),
     ]);
     return {
-      settings: meta?.value ?? { ...DEFAULT_SETTINGS, startDate: todayInParis(new Date()) },
+      settings:
+        meta?.key === 'settings'
+          ? meta.value
+          : { ...DEFAULT_SETTINGS, startDate: todayInParis(new Date()) },
       checkIns,
       weighings,
       pauses,
@@ -29,6 +33,27 @@ export function useCoreInput(): CoreInput | undefined {
 
 export function useSessions() {
   return useLiveQuery(() => db.sessions.toArray());
+}
+
+export function useTrainingStart(): Record<string, number> | undefined {
+  return useLiveQuery(async () => {
+    const row = await db.meta.get('trainingStart');
+    return row?.key === 'trainingStart' ? row.value : {};
+  });
+}
+
+export async function saveTrainingStart(values: Record<string, number>) {
+  await db.transaction('rw', db.meta, async () => {
+    const row = await db.meta.get('trainingStart');
+    const current = row?.key === 'trainingStart' ? row.value : {};
+    await db.meta.put({ key: 'trainingStart', value: { ...current, ...values } });
+  });
+}
+
+/** Saves a finished session and ticks the day's core box, as the session promised. */
+export async function saveCompletedSession(session: CompletedSession, now = new Date()) {
+  await db.sessions.add({ ...session, completedAt: now.toISOString() });
+  await setCheck(session.date, 'core', true, now);
 }
 
 /**

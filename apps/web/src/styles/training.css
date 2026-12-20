@@ -1,0 +1,368 @@
+/* Shared */
+.icon-button {
+  flex: none;
+  width: var(--touch);
+  height: var(--touch);
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.badge {
+  flex: none;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge-inline {
+  margin-left: 8px;
+  padding: 2px 8px;
+  font-size: 11px;
+  vertical-align: 2px;
+}
+
+.hint {
+  margin: 0;
+  padding: 0 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.screen-header-row {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.screen-header-row > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Room for the action pinned above the tab bar */
+.screen-with-action {
+  padding-bottom: calc(var(--tabbar-height) + 96px + env(safe-area-inset-bottom));
+}
+
+.bottom-action {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--tabbar-height) + env(safe-area-inset-bottom));
+  padding: 12px var(--gutter);
+  background: linear-gradient(to top, var(--bg) 70%, transparent);
+  display: flex;
+  justify-content: center;
+}
+
+.bottom-action .button {
+  width: 100%;
+  max-width: 440px;
+}
+
+.row-static {
+  min-height: 60px;
+  padding: 8px 12px 8px 16px;
+  gap: 12px;
+}
+
+.row-static .row-text {
+  flex: 1;
+}
+
+.row-value {
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.row-value.up {
+  color: var(--success-text);
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.stepper span {
+  min-width: 96px;
+  text-align: center;
+}
+
+.stepper button {
+  width: var(--touch);
+  height: var(--touch);
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.session-letter {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-title);
+  font-weight: 800;
+}
+
+.session-letter.suggested {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+/* Guided session, full screen (see Seance.dc.html) */
+/* Always fits the screen: the buttons stay visible, the figure shrinks instead. */
+.session {
+  height: 100dvh;
+  overflow: hidden;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: calc(16px + env(safe-area-inset-top)) var(--gutter)
+    calc(24px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.session-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.session-title {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.session-title h1 {
+  font-size: 18px;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+.session-progress {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+
+.session-progress > div {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: #e9eef5;
+  overflow: hidden;
+}
+
+.session-progress > div > div {
+  height: 100%;
+  background: var(--primary);
+  transition: width 0.2s linear;
+}
+
+.session-card {
+  flex: 1;
+  min-height: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.session-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 16px 0;
+}
+
+.session-card-head h2 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.session-figure {
+  flex: 1;
+  min-height: 0;
+  margin: 12px 16px 0;
+  border-radius: 14px;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  overflow: hidden;
+}
+
+.session-figure svg {
+  max-height: 100%;
+}
+
+.session-legend {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  padding: 10px 16px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.session-legend > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.session-counter {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 16px;
+  border-top: 1px solid var(--divider);
+}
+
+.session-counter-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.session-counter-value {
+  font-family: var(--font-title);
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.session-counter-value small {
+  font-size: 20px;
+  color: var(--muted);
+}
+
+.session-paused {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sugar-text);
+}
+
+.session-cues {
+  flex: none;
+}
+
+.session-cues > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+.session-cues > div + div {
+  border-top: 1px solid var(--divider);
+}
+
+.session-cues .session-warning {
+  font-size: 13px;
+  color: var(--sugar-text);
+  background: #fff8f1;
+}
+
+.session-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.session-message {
+  margin: 0;
+  min-height: 18px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.session-message.done {
+  color: var(--success-text);
+  font-weight: 500;
+}
+
+.session-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.session-actions button {
+  height: 56px;
+  border-radius: 14px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.session-actions button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.session-too-hard {
+  border: 1px solid #d5dce6;
+  background: var(--surface);
+  font-weight: 600;
+}
+
+.session-success {
+  grid-column: span 2;
+  border: 0;
+  background: var(--primary);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Short screens: keep the first key point and the warning, give the room to the figure. */
+@media (max-height: 760px) {
+  .session-cues > div:not(:first-child):not(.session-warning) {
+    display: none;
+  }
+}

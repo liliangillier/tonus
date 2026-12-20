@@ -5,6 +5,7 @@ import '@fontsource/inter/latin-700.css';
 import '@fontsource/manrope/latin-800.css';
 import './styles/tokens.css';
 import './styles/global.css';
+import './styles/training.css';
 
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';

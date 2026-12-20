@@ -11,3 +11,5 @@ export * from './evaluate';
 export * from './streaks';
 export * from './progress';
 export * from './training';
+export * from './catalog';
+export * from './plan';
