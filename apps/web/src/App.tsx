@@ -2,22 +2,18 @@ import { useEffect, useState } from 'react';
 import { LoginScreen } from './auth/LoginScreen';
 import { checkSession, registerPasskey, type SessionState } from './auth/session';
 import { useNow } from './data/useNow';
+import { ProgressScreen } from './progress/ProgressScreen';
 import { TodayScreen } from './today/TodayScreen';
 import { TrainingFlow, type TrainingRoute } from './training/TrainingFlow';
 import { TabBar, type Tab } from './ui/TabBar';
 
-type OtherTab = Exclude<Tab, 'today' | 'training'>;
+type OtherTab = Exclude<Tab, 'today' | 'training' | 'progress'>;
 
 const PLACEHOLDERS: Record<OtherTab, { heading: string; title: string; sub: string }> = {
   menus: {
     heading: 'Menus',
     title: 'Les menus arrivent le 15 janvier',
     sub: 'La semaine de repas depuis Mealie.',
-  },
-  progress: {
-    heading: 'Progrès',
-    title: 'Les progrès arrivent bientôt',
-    sub: 'Poids, tour de taille et séries.',
   },
 };
 
@@ -110,7 +106,8 @@ export function App() {
           }}
         />
       )}
-      {tab !== 'today' && tab !== 'training' && <Placeholder tab={tab} />}
+      {tab === 'progress' && <ProgressScreen now={now} />}
+      {tab === 'menus' && <Placeholder tab={tab} />}
       {!immersive && <TabBar current={tab} onChange={openTab} />}
     </>
   );

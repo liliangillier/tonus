@@ -50,6 +50,34 @@ export async function saveTrainingStart(values: Record<string, number>) {
   });
 }
 
+export interface WeighingValues {
+  weightKg: number;
+  waistCm: number;
+  fatPct?: number;
+}
+
+/**
+ * Records the weigh-in of a day (one per day: a new entry replaces the day's values).
+ * Refused once the day is closed, like the check boxes.
+ */
+export async function saveWeighing(date: LocalDate, values: WeighingValues, now = new Date()) {
+  if (!isEditable(date, now)) return false;
+  await db.transaction('rw', db.weighings, async () => {
+    const existing = await db.weighings.where('date').equals(date).first();
+    const row = {
+      date,
+      weightKg: values.weightKg,
+      waistCm: values.waistCm,
+      ...(values.fatPct !== undefined && { fatPct: values.fatPct }),
+      source: 'manual' as const,
+      recordedAt: now.toISOString(),
+    };
+    if (existing?.id !== undefined) await db.weighings.put({ ...row, id: existing.id });
+    else await db.weighings.add(row);
+  });
+  return true;
+}
+
 /** Saves a finished session and ticks the day's core box, as the session promised. */
 export async function saveCompletedSession(session: CompletedSession, now = new Date()) {
   await db.sessions.add({ ...session, completedAt: now.toISOString() });

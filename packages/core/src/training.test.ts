@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { nextTargets, suggestNextSession } from './training';
+import { exerciseProgress, nextTargets, suggestNextSession } from './training';
 import type { CompletedSession } from './types';
 
 const session = (
@@ -78,6 +78,27 @@ describe('progression des séances', () => {
       ]),
     ];
     expect(nextTargets(history, 'A', start).plank).toBe(30);
+  });
+});
+
+describe('progression d’un exercice', () => {
+  it('première et dernière valeur, toutes séances confondues, dans l’ordre chronologique', () => {
+    const history = [
+      session('2027-01-11T18:00:00Z', 'C', [
+        { exerciseId: 'plank', format: 'hold', target: 40, results: ['success'] },
+      ]),
+      session('2027-01-04T18:00:00Z', 'A', [
+        { exerciseId: 'plank', format: 'hold', target: 30, results: ['success'] },
+      ]),
+      session('2027-01-06T18:00:00Z', 'B', [
+        { exerciseId: 'hollowHold', format: 'hold', target: 25, results: ['success'] },
+      ]),
+    ];
+    expect(exerciseProgress(history, 'plank')).toEqual({ first: 30, latest: 40, sessions: 2 });
+  });
+
+  it('jamais fait : rien', () => {
+    expect(exerciseProgress([], 'plank')).toBeNull();
   });
 });
 

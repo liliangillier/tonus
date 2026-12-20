@@ -8,6 +8,7 @@ import {
   isoWeekday,
   lastSettledDay,
   liveStreak,
+  startOfWeek,
   suggestNextSession,
   weekProgress,
   type CheckItem,
@@ -17,6 +18,8 @@ import {
 import { useMemo, useState, type ReactNode } from 'react';
 import { setCheck, useCoreInput, useSessions } from '../data/store';
 import { CandyIcon, PlayIcon, ShieldIcon } from '../ui/icons';
+import { formatDecimal } from '../ui/numbers';
+import { WeighingSheet } from '../weighing/WeighingSheet';
 import { CheckRow } from './CheckRow';
 import { ProgressRing } from './ProgressRing';
 
@@ -51,6 +54,7 @@ export function TodayScreen({
   // The catch-up day chosen, if any. It only applies while that very day is still
   // "yesterday before noon": at noon, and on any later morning, the screen opens on today.
   const [chosenYesterday, setChosenYesterday] = useState<LocalDate | null>(null);
+  const [weighing, setWeighing] = useState(false);
   const isYesterday = days.length > 1 && chosenYesterday === days[0];
   const date: LocalDate = isYesterday ? (chosenYesterday ?? today) : today;
 
@@ -80,6 +84,22 @@ export function TodayScreen({
   const coreTarget = week.core.target;
   const corePlanned = input.settings.coreDays.includes(isoWeekday(date));
   const suggested = suggestNextSession(sessions ?? [], date);
+  const weekStart = startOfWeek(date);
+  const lastWeighing = [...input.weighings]
+    .filter((w) => w.date >= weekStart && w.date <= date)
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .at(-1);
+  const weighInSub = week.weighIn.done
+    ? `Faite cette semaine${
+        lastWeighing?.weightKg !== undefined && lastWeighing.waistCm !== undefined
+          ? ` · ${formatDecimal(lastWeighing.weightKg)} kg · ${formatDecimal(lastWeighing.waistCm)} cm`
+          : ''
+      }`
+    : !week.weighIn.due
+      ? 'Semaine en pause'
+      : isoWeekday(date) === input.settings.weighInDay
+        ? 'C’est le jour : le matin à jeun'
+        : 'Une fois par semaine, d’ici dimanche';
 
   return (
     <main className="screen">
@@ -217,7 +237,28 @@ export function TodayScreen({
         </div>
       </section>
 
+      <section className="group">
+        <h2 className="group-title">Mesures</h2>
+        <div className="card">
+          <CheckRow
+            label="Pesée et tour de taille"
+            sub={weighInSub}
+            checked={week.weighIn.done}
+            onToggle={() => setWeighing(true)}
+          />
+        </div>
+      </section>
+
       {children}
+
+      {weighing && (
+        <WeighingSheet
+          date={date}
+          dateLabel={isYesterday ? 'Hier' : 'Aujourd’hui'}
+          existing={input.weighings.find((w) => w.date === date)}
+          onClose={() => setWeighing(false)}
+        />
+      )}
     </main>
   );
 }

@@ -42,6 +42,29 @@ export function nextTargets(
   return targets;
 }
 
+export interface ExerciseProgress {
+  /** Target of the first session that included the exercise. */
+  first: number;
+  /** Target of the most recent one. */
+  latest: number;
+  /** Sessions that included the exercise. */
+  sessions: number;
+}
+
+/** How an exercise has progressed across all sessions (any type). Null if never done. */
+export function exerciseProgress(
+  history: readonly CompletedSession[],
+  exerciseId: string,
+): ExerciseProgress | null {
+  const done = [...history]
+    .sort(byCompletion)
+    .flatMap((s) => s.exercises.filter((e) => e.exerciseId === exerciseId));
+  const first = done[0];
+  const latest = done[done.length - 1];
+  if (!first || !latest) return null;
+  return { first: first.target, latest: latest.target, sessions: done.length };
+}
+
 /** A, B then C within a week; starts again at A after three sessions or on Monday. */
 export function suggestNextSession(
   history: readonly CompletedSession[],
