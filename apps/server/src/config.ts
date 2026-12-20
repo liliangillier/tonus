@@ -20,6 +20,15 @@ export interface Config {
   webDist: string | undefined;
   /** Secure cookies require HTTPS; disabled only for local development over http. */
   secureCookies: boolean;
+  /** Web Push keys. Undefined when not configured: reminders are then off. */
+  vapid: VapidConfig | undefined;
+}
+
+export interface VapidConfig {
+  publicKey: string;
+  privateKey: string;
+  /** mailto: or https: contact given to the push services. */
+  subject: string;
 }
 
 export class ConfigError extends Error {
@@ -42,6 +51,24 @@ function integer(env: Env, key: string, fallback: number): number {
     throw new ConfigError(`${key} doit être un entier positif (reçu : ${raw})`);
   }
   return value;
+}
+
+function loadVapid(env: Env): VapidConfig | undefined {
+  const publicKey = env.VAPID_PUBLIC_KEY?.trim();
+  const privateKey = env.VAPID_PRIVATE_KEY?.trim();
+  if (!publicKey && !privateKey) return undefined;
+  if (!publicKey || !privateKey) {
+    throw new ConfigError('VAPID_PUBLIC_KEY et VAPID_PRIVATE_KEY vont ensemble');
+  }
+  // P-256 keys, base64url: 65 bytes for the public key, 32 for the private one.
+  if (!/^[\w-]{87}$/.test(publicKey) || !/^[\w-]{43}$/.test(privateKey)) {
+    throw new ConfigError('Clés VAPID illisibles : regénère-les avec la commande de .env.example');
+  }
+  const subject = required(env, 'VAPID_SUBJECT');
+  if (!/^(mailto:[^@\s<>]+@[^@\s<>]+|https:\/\/\S+)$/.test(subject)) {
+    throw new ConfigError('VAPID_SUBJECT doit être mailto:ton-email ou une URL https');
+  }
+  return { publicKey, privateKey, subject };
 }
 
 export function loadConfig(env: Env = process.env): Config {
@@ -86,5 +113,6 @@ export function loadConfig(env: Env = process.env): Config {
     trustProxy: integer(env, 'TRUST_PROXY', 0),
     webDist: env.WEB_DIST?.trim() || undefined,
     secureCookies: url.protocol === 'https:',
+    vapid: loadVapid(env),
   };
 }

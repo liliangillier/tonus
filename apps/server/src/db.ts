@@ -20,6 +20,17 @@ const MIGRATIONS: string[] = [
      created_at   INTEGER NOT NULL,
      last_used_at INTEGER
    );`,
+  // Lot 6: Web Push subscriptions (one per device) and small settings (reminders).
+  `CREATE TABLE push_subscriptions (
+     endpoint   TEXT PRIMARY KEY,
+     p256dh     TEXT NOT NULL,
+     auth       TEXT NOT NULL,
+     created_at INTEGER NOT NULL
+   );
+   CREATE TABLE kv (
+     key   TEXT PRIMARY KEY,
+     value TEXT NOT NULL
+   );`,
 ];
 
 /** Opens (or creates) the server database and applies pending migrations. */

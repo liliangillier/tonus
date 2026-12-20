@@ -35,6 +35,8 @@ import {
 } from '../data/store';
 import { BackIcon, ChevronIcon } from '../ui/icons';
 import { Sheet, Stepper } from '../ui/Sheet';
+import { BackupRows } from './BackupRows';
+import { NotificationsRow } from './NotificationsRow';
 
 const WEEKDAYS: { day: IsoWeekday; name: string; short: string }[] = [
   { day: 1, name: 'lundi', short: 'L' },
@@ -488,7 +490,8 @@ export function SettingsScreen({ now, onBack }: { now: Date; onBack: () => void 
         />
       </Group>
 
-      <Group title="Rappels" hint="Les notifications arrivent avec la prochaine mise à jour.">
+      <Group title="Rappels">
+        <NotificationsRow onStatus={setStatus} />
         <div className="row switch-row">
           <button type="button" className="row-text" onClick={() => setEditing('evening')}>
             <span className="row-label">Rappel du soir</span>
@@ -558,10 +561,11 @@ export function SettingsScreen({ now, onBack }: { now: Date; onBack: () => void 
           <span className="row-label">Balance (Health Connect)</span>
           <span className="setting-value">Arrive en V2</span>
         </div>
+        <BackupRows now={now} onStatus={setStatus} />
         <div className="row info-row">
           <span className="row-text">
-            <span className="row-label">Sauvegarde</span>
-            <span className="row-sub">Un fichier JSON, à garder hors du téléphone</span>
+            <span className="row-label">Fichier JSON</span>
+            <span className="row-sub">Une copie lisible, à garder hors du téléphone</span>
           </span>
           <span className="data-actions">
             <button type="button" className="pill pill-outline" onClick={() => void onExport()}>

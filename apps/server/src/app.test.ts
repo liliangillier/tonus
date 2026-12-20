@@ -27,6 +27,7 @@ async function start(env: Record<string, string> = {}) {
     APP_ORIGIN: ORIGIN,
     SESSION_SECRET: 's'.repeat(40),
     APP_PASSWORD_HASH: passwordHash,
+    DATA_DIR: mkdtempSync(join(tmpdir(), 'tonus-data-')),
     ...env,
   });
   app = await buildApp({ config, db: openDb(':memory:') });

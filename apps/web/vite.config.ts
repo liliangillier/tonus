@@ -45,6 +45,8 @@ export default defineConfig({
         // API calls always go to the network, never to the cache.
         navigateFallbackDenylist: [/^\/api\//],
         cleanupOutdatedCaches: true,
+        // Reminders (Web Push): handled by public/push-sw.js.
+        importScripts: ['push-sw.js'],
       },
     }),
   ],

@@ -8,6 +8,7 @@ import {
   type Weighing,
 } from '@tonus/core';
 import { Dexie, type EntityTable } from 'dexie';
+import type { BackupKey } from '../backup/crypto';
 
 /**
  * Everything of daily life lives here, on the phone. Records are stored as the rules in
@@ -34,6 +35,10 @@ export const DEFAULT_REMINDERS: Reminders = {
 export type MetaRow =
   | { key: 'settings'; value: Settings }
   | { key: 'reminders'; value: Reminders }
+  /** Key of the automatic backups (lot 6). Never exported: it stays on this phone. */
+  | { key: 'backupKey'; value: BackupKey }
+  /** Last automatic backup sent to the server. */
+  | { key: 'backupState'; value: { uploadedAt: string; fingerprint: string } }
   /** Starting values of the exercises, set at the first session of each type. */
   | { key: 'trainingStart'; value: Record<string, number> };
 

@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { LoginScreen } from './auth/LoginScreen';
 import { checkSession, registerPasskey, type SessionState } from './auth/session';
+import { useAutoBackup } from './backup/auto';
 import { useNow } from './data/useNow';
 import { ProgressScreen } from './progress/ProgressScreen';
+import { useReminderSync } from './push/push';
 import { SettingsScreen } from './settings/SettingsScreen';
 import { TodayScreen } from './today/TodayScreen';
 import { TrainingFlow, type TrainingRoute } from './training/TrainingFlow';
@@ -68,6 +70,11 @@ export function App() {
   const [training, setTraining] = useState<TrainingRoute>({ view: 'home' });
   const [settingsOpen, setSettingsOpen] = useState(false);
   const now = useNow();
+  // Once signed in: back up the data and keep the reminders in step (failures, e.g.
+  // offline, are retried later).
+  const signedIn = session?.signedIn === true;
+  useAutoBackup(signedIn);
+  useReminderSync(signedIn);
 
   const refresh = () => {
     void checkSession().then(setSession);

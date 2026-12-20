@@ -4,10 +4,16 @@ import fastifyStatic from '@fastify/static';
 import Fastify, { type FastifyInstance } from 'fastify';
 import { createPasskeyStore } from './auth/passkeys.js';
 import { createSessionStore } from './auth/sessions.js';
+import { createBackupStore } from './backups.js';
 import type { Config } from './config.js';
 import type { Db } from './db.js';
 import { authRoutes, readSessionToken, setSessionCookie } from './routes/auth.js';
+import { startReminderScheduler } from './push/scheduler.js';
+import { createWebPushSender, type PushSender } from './push/sender.js';
+import { createPushStore } from './push/store.js';
+import { backupRoutes } from './routes/backups.js';
 import { healthRoutes } from './routes/health.js';
+import { pushRoutes } from './routes/push.js';
 
 declare module 'fastify' {
   interface FastifyRequest {
@@ -24,6 +30,10 @@ export interface BuildAppOptions {
   db: Db;
   now?: () => number;
   logger?: boolean;
+  /** Replaces the real Web Push sender (tests). */
+  pushSender?: PushSender;
+  /** Sends the reminders on time. Off in tests, on in production. */
+  scheduleReminders?: boolean;
 }
 
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
@@ -43,13 +53,16 @@ const CONTENT_SECURITY_POLICY = [
 ].join('; ');
 
 // Files that must always be revalidated, so that a new deployment is picked up.
-const NO_CACHE = /(^|\/)(index\.html|sw\.js|registerSW\.js|manifest\.webmanifest)$/;
+// push-sw.js is imported by sw.js: the browser checks it for updates through the HTTP cache.
+const NO_CACHE = /(^|\/)(index\.html|sw\.js|push-sw\.js|registerSW\.js|manifest\.webmanifest)$/;
 
 export async function buildApp({
   config,
   db,
   now = Date.now,
   logger = false,
+  pushSender,
+  scheduleReminders = false,
 }: BuildAppOptions): Promise<FastifyInstance> {
   const app = Fastify({
     logger: logger && {
@@ -62,6 +75,9 @@ export async function buildApp({
 
   const sessions = createSessionStore(db, now);
   const passkeys = createPasskeyStore(db);
+  const backups = createBackupStore(config.backupDir, now);
+  const push = createPushStore(db, now);
+  const send = pushSender ?? (config.vapid ? createWebPushSender(config.vapid) : undefined);
 
   await app.register(cookie, { secret: config.sessionSecret });
   await app.register(rateLimit, { global: false });
@@ -100,6 +116,15 @@ export async function buildApp({
 
   await app.register(healthRoutes);
   await app.register(authRoutes({ config, sessions, passkeys, now }));
+  await app.register(backupRoutes(backups));
+  await app.register(pushRoutes({ store: push, vapid: config.vapid, send }));
+
+  if (scheduleReminders && send) {
+    const stop = startReminderScheduler(push, send, now, (error) =>
+      app.log.error({ err: error }, 'reminders failed'),
+    );
+    app.addHook('onClose', async () => stop());
+  }
 
   if (config.webDist) {
     await app.register(fastifyStatic, {

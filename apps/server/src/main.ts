@@ -6,7 +6,7 @@ import { openDb } from './db.js';
 try {
   const config = loadConfig();
   const db = openDb(join(config.dataDir, 'app.db'));
-  const app = await buildApp({ config, db, logger: true });
+  const app = await buildApp({ config, db, logger: true, scheduleReminders: true });
 
   const shutdown = async () => {
     await app.close();

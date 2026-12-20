@@ -213,7 +213,8 @@ export async function restoreBackup(backup: Backup) {
     [db.meta, db.checkIns, db.weighings, db.pauses, db.sessions],
     async () => {
       await Promise.all([
-        db.meta.clear(),
+        // Only what a backup holds: the backup key and its state belong to this phone.
+        db.meta.bulkDelete(['settings', 'reminders', 'trainingStart']),
         db.checkIns.clear(),
         db.weighings.clear(),
         db.pauses.clear(),
