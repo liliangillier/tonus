@@ -207,3 +207,203 @@ h1 {
   font-weight: 600;
   color: var(--primary);
 }
+
+/* Today: summary card */
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+}
+
+.summary-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.summary-title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.summary-stats {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.summary-stats > span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.summary-stats strong {
+  color: var(--ink);
+}
+
+.ring-progress {
+  transition: stroke-dasharray 0.35s ease-out;
+}
+
+/* Day switch, shown in the morning while yesterday can still be ticked */
+.segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+}
+
+.segmented button {
+  min-height: var(--touch);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.segmented button[aria-pressed='true'] {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+/* Check rows */
+.row {
+  display: flex;
+  align-items: center;
+  padding-right: 12px;
+}
+
+.row + .row {
+  border-top: 1px solid var(--divider);
+}
+
+.row-toggle {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 6px 0 6px 16px;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.row-toggle:disabled {
+  cursor: default;
+}
+
+.row-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.row-label {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.row-sub {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.check {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--unchecked);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 0.15s ease-out,
+    border-color 0.15s ease-out;
+}
+
+.check svg {
+  opacity: 0;
+}
+
+.check[data-checked='true'] {
+  border: 0;
+  background: var(--success);
+  animation: check-pop 0.25s ease-out;
+}
+
+.check[data-checked='true'] svg {
+  opacity: 1;
+}
+
+@keyframes check-pop {
+  0% {
+    transform: scale(0.7);
+  }
+  60% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Pills */
+.pill {
+  flex: none;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+/* The pill is drawn at 36px; an invisible margin brings the tap target to 44px. */
+.pill {
+  position: relative;
+}
+
+.pill::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+}
+
+.pill:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.pill-primary {
+  border: 0;
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.pill-sugar {
+  border: 1px solid #f0c9a6;
+  background: var(--surface);
+  color: var(--sugar-text);
+}
+
+.pill-sugar[aria-pressed='true'] {
+  background: var(--sugar-soft);
+}

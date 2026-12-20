@@ -1,0 +1,217 @@
+import {
+  addDays,
+  APP_TIME_ZONE,
+  computeStreaks,
+  createEvaluator,
+  dayProgress,
+  editableDays,
+  isoWeekday,
+  lastSettledDay,
+  liveStreak,
+  suggestNextSession,
+  weekProgress,
+  type CheckItem,
+  type LocalDate,
+} from '@tonus/core';
+import { useMemo, useState, type ReactNode } from 'react';
+import { setCheck, useCoreInput, useSessions } from '../data/store';
+import { CandyIcon, PlayIcon, ShieldIcon } from '../ui/icons';
+import { CheckRow } from './CheckRow';
+import { ProgressRing } from './ProgressRing';
+
+const plural = (n: number, word: string) => `${n} ${word}${n > 1 ? 's' : ''}`;
+
+const streakText = (n: number) =>
+  n === 0 ? 'Pas encore de série' : `Série de ${plural(n, 'jour')}`;
+
+function dateLabel(date: LocalDate) {
+  const label = new Intl.DateTimeFormat('fr-FR', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    timeZone: APP_TIME_ZONE,
+  }).format(new Date(`${date}T12:00:00Z`));
+  return label.charAt(0).toUpperCase() + label.slice(1);
+}
+
+export function TodayScreen({
+  now,
+  onStartTraining,
+  children,
+}: {
+  now: Date;
+  onStartTraining: () => void;
+  children?: ReactNode;
+}) {
+  const input = useCoreInput();
+  const sessions = useSessions();
+  const days = editableDays(now);
+  const today = days[days.length - 1] ?? '';
+  // The catch-up day chosen, if any. It only applies while that very day is still
+  // "yesterday before noon": at noon, and on any later morning, the screen opens on today.
+  const [chosenYesterday, setChosenYesterday] = useState<LocalDate | null>(null);
+  const isYesterday = days.length > 1 && chosenYesterday === days[0];
+  const date: LocalDate = isYesterday ? (chosenYesterday ?? today) : today;
+
+  const settledDay = lastSettledDay(now);
+  // computeStreaks only depends on `now` through the last settled day: recompute when it
+  // changes, using an instant (the next day, early afternoon) that settles exactly that day.
+  const streaks = useMemo(
+    () => (input ? computeStreaks(input, `${addDays(settledDay, 1)}T12:00:00Z`) : undefined),
+    [input, settledDay],
+  );
+  const evaluator = useMemo(() => (input ? createEvaluator(input) : undefined), [input]);
+
+  if (!input || !streaks || !evaluator) return null;
+
+  const { index } = evaluator;
+  const ring = dayProgress(input, date);
+  const week = weekProgress(input, date);
+  const perWeek = input.settings.sugarJokersPerWeek;
+  const live = (habit: 'veg' | 'noSnack' | 'noSugar') =>
+    liveStreak(evaluator, streaks, habit, date);
+
+  const toggle = (item: CheckItem) => () => void setCheck(date, item, !index.isChecked(date, item));
+
+  const sugarJokerUsed = index.isChecked(date, 'sugarJoker');
+  const noSugarDone = evaluator.isDailyValidated('noSugar', date);
+  const challengeHere = index.isChecked(date, 'vegChallenge');
+  const coreTarget = week.core.target;
+  const corePlanned = input.settings.coreDays.includes(isoWeekday(date));
+
+  return (
+    <main className="screen">
+      <header className="screen-header">
+        <span className="overline">{dateLabel(date)}</span>
+        <h1>{isYesterday ? 'Hier' : 'Aujourd’hui'}</h1>
+      </header>
+
+      {days.length > 1 && (
+        <div className="segmented" role="group" aria-label="Jour à pointer">
+          {days.map((d) => (
+            <button
+              key={d}
+              type="button"
+              aria-pressed={d === date}
+              onClick={() => setChosenYesterday(d === today ? null : d)}
+            >
+              {d === today ? 'Aujourd’hui' : 'Hier, jusqu’à midi'}
+            </button>
+          ))}
+        </div>
+      )}
+
+      <section className="card summary" aria-label="Résumé du jour">
+        <ProgressRing done={ring.done} total={ring.total} />
+        <div className="summary-text">
+          <span className="summary-title">{isYesterday ? 'Rattrapage' : 'Journée en cours'}</span>
+          <span className="row-sub">{isYesterday ? 'Bilan à midi' : 'Bilan demain à midi'}</span>
+          <span className="summary-stats">
+            <span>
+              <ShieldIcon />
+              <strong>{streaks.jokers}</strong> {streaks.jokers > 1 ? 'jokers' : 'joker'} série
+            </span>
+            <span>
+              <CandyIcon />
+              <strong>
+                {week.sugarJokersLeft}/{perWeek}
+              </strong>{' '}
+              sucrés
+            </span>
+          </span>
+        </div>
+      </section>
+
+      <section className="group">
+        <h2 className="group-title">Alimentation</h2>
+        <div className="card">
+          <CheckRow
+            label="Légumes au déjeuner"
+            sub={streakText(live('veg'))}
+            checked={index.isChecked(date, 'vegLunch')}
+            onToggle={toggle('vegLunch')}
+          />
+          <CheckRow
+            label="Légumes au dîner"
+            sub="Une demi-assiette de légumes"
+            checked={index.isChecked(date, 'vegDinner')}
+            onToggle={toggle('vegDinner')}
+          />
+          <CheckRow
+            label="Pas de grignotage imprévu"
+            sub={streakText(live('noSnack'))}
+            checked={index.isChecked(date, 'noSnack')}
+            onToggle={toggle('noSnack')}
+          />
+          <CheckRow
+            label="Pas de sucre"
+            sub={
+              sugarJokerUsed && evaluator.hasValidSugarJoker(date)
+                ? 'Validé avec un joker sucré'
+                : live('noSugar') > 0
+                  ? streakText(live('noSugar'))
+                  : 'Un écart prévu ? Utilise un joker'
+            }
+            checked={noSugarDone}
+            onToggle={toggle('noSugar')}
+            trailing={
+              <button
+                type="button"
+                className="pill pill-sugar"
+                aria-pressed={sugarJokerUsed}
+                disabled={!sugarJokerUsed && week.sugarJokersLeft === 0}
+                onClick={toggle('sugarJoker')}
+              >
+                {sugarJokerUsed ? 'Joker utilisé' : 'Joker'}
+              </button>
+            }
+          />
+          <CheckRow
+            label="Défi légume"
+            sub={
+              week.vegChallenge.done
+                ? 'Fait cette semaine'
+                : 'Un légume jamais cuisiné, d’ici dimanche'
+            }
+            checked={week.vegChallenge.done}
+            // Done another day of the week: untick it on that day, not here.
+            disabled={week.vegChallenge.done && !challengeHere}
+            onToggle={toggle('vegChallenge')}
+          />
+        </div>
+      </section>
+
+      <section className="group">
+        <h2 className="group-title">Sport</h2>
+        <div className="card">
+          <CheckRow
+            label={`Gainage · séance ${suggestNextSession(sessions ?? [], date)}`}
+            sub={
+              coreTarget === null
+                ? 'Semaine en pause'
+                : `${week.core.done}/${coreTarget} cette semaine${corePlanned ? ' · prévu aujourd’hui' : ''}`
+            }
+            checked={index.isChecked(date, 'core')}
+            onToggle={toggle('core')}
+            trailing={
+              !isYesterday && (
+                <button type="button" className="pill pill-primary" onClick={onStartTraining}>
+                  <PlayIcon />
+                  Démarrer
+                </button>
+              )
+            }
+          />
+          <CheckRow
+            label="Volley"
+            sub={week.volley > 0 ? `${week.volley} fois cette semaine` : 'Entraînement ou match'}
+            checked={index.isChecked(date, 'volley')}
+            onToggle={toggle('volley')}
+          />
+        </div>
+      </section>
+
+      {children}
+    </main>
+  );
+}

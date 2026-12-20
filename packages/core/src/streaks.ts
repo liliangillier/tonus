@@ -21,12 +21,13 @@
  */
 import { lastSettledDay } from './catchup';
 import { addDays, isoWeekday, startOfWeek } from './dates';
-import { createEvaluator } from './evaluate';
+import { createEvaluator, type Evaluator } from './evaluate';
 import {
   DAILY_HABITS,
   HABITS,
   WEEKLY_HABITS,
   type CoreInput,
+  type DailyHabitId,
   type HabitId,
   type Instant,
   type LocalDate,
@@ -175,4 +176,25 @@ export function computeStreaks(input: CoreInput, now: Instant): StreakState {
     settlements,
     jokerEvents,
   };
+}
+
+/**
+ * The streak shown live while ticking: the settled streak plus the days after the last
+ * settled day, up to `date`, that are already validated. Misses are left to the next
+ * settlement, which decides whether a joker saves them.
+ */
+export function liveStreak(
+  evaluator: Evaluator,
+  state: StreakState,
+  habit: DailyHabitId,
+  date: LocalDate,
+): number {
+  let streak = state.habits[habit].current;
+  if (!evaluator.isHabitActive(habit)) return streak;
+  // Nothing settled yet: at most yesterday is pending (isActiveDay skips days before start).
+  const from = state.settledThrough ? addDays(state.settledThrough, 1) : addDays(date, -1);
+  for (let day = from; day <= date; day = addDays(day, 1)) {
+    if (evaluator.isActiveDay(day) && evaluator.isDailyValidated(habit, day)) streak += 1;
+  }
+  return streak;
 }

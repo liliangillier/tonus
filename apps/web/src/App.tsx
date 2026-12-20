@@ -1,34 +1,43 @@
-import { APP_TIME_ZONE } from '@tonus/core';
 import { useEffect, useState } from 'react';
 import { LoginScreen } from './auth/LoginScreen';
 import { checkSession, registerPasskey, type SessionState } from './auth/session';
+import { useNow } from './data/useNow';
+import { TodayScreen } from './today/TodayScreen';
 import { TabBar, type Tab } from './ui/TabBar';
 
-const TITLES: Record<Tab, string> = {
-  today: 'Aujourd’hui',
-  menus: 'Menus',
-  training: 'Entraînement',
-  progress: 'Progrès',
-};
+type OtherTab = Exclude<Tab, 'today'>;
 
-const PLACEHOLDERS: Record<Tab, { title: string; sub: string }> = {
-  today: {
-    title: 'Le pointage arrive bientôt',
-    sub: 'Les cases du jour, les séries et les jokers.',
+const PLACEHOLDERS: Record<OtherTab, { heading: string; title: string; sub: string }> = {
+  menus: {
+    heading: 'Menus',
+    title: 'Les menus arrivent le 15 janvier',
+    sub: 'La semaine de repas depuis Mealie.',
   },
-  menus: { title: 'Les menus arrivent le 15 janvier', sub: 'La semaine de repas depuis Mealie.' },
-  training: { title: 'Les séances arrivent bientôt', sub: 'Séances A, B et C guidées.' },
-  progress: { title: 'Les progrès arrivent bientôt', sub: 'Poids, tour de taille et séries.' },
+  training: {
+    heading: 'Entraînement',
+    title: 'Les séances arrivent bientôt',
+    sub: 'Séances A, B et C guidées.',
+  },
+  progress: {
+    heading: 'Progrès',
+    title: 'Les progrès arrivent bientôt',
+    sub: 'Poids, tour de taille et séries.',
+  },
 };
 
-function todayLabel(date = new Date()) {
-  const label = new Intl.DateTimeFormat('fr-FR', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-    timeZone: APP_TIME_ZONE,
-  }).format(date);
-  return label.charAt(0).toUpperCase() + label.slice(1);
+function Placeholder({ tab }: { tab: OtherTab }) {
+  const { heading, title, sub } = PLACEHOLDERS[tab];
+  return (
+    <main className="screen">
+      <header className="screen-header">
+        <h1>{heading}</h1>
+      </header>
+      <div className="card card-body">
+        <span className="title">{title}</span>
+        <span className="sub">{sub}</span>
+      </div>
+    </main>
+  );
 }
 
 function PasskeyPrompt({ onDone }: { onDone: () => void }) {
@@ -63,6 +72,7 @@ function PasskeyPrompt({ onDone }: { onDone: () => void }) {
 export function App() {
   const [session, setSession] = useState<SessionState>();
   const [tab, setTab] = useState<Tab>('today');
+  const now = useNow();
 
   const refresh = () => {
     void checkSession().then(setSession);
@@ -72,20 +82,15 @@ export function App() {
   if (!session) return null;
   if (!session.signedIn) return <LoginScreen onSignedIn={refresh} />;
 
-  const placeholder = PLACEHOLDERS[tab];
   return (
     <>
-      <main className="screen">
-        <header className="screen-header">
-          {tab === 'today' && <span className="overline">{todayLabel()}</span>}
-          <h1>{TITLES[tab]}</h1>
-        </header>
-        <div className="card card-body">
-          <span className="title">{placeholder.title}</span>
-          <span className="sub">{placeholder.sub}</span>
-        </div>
-        {tab === 'today' && session.passkeys === 0 && <PasskeyPrompt onDone={refresh} />}
-      </main>
+      {tab === 'today' ? (
+        <TodayScreen now={now} onStartTraining={() => setTab('training')}>
+          {session.passkeys === 0 && <PasskeyPrompt onDone={refresh} />}
+        </TodayScreen>
+      ) : (
+        <Placeholder tab={tab} />
+      )}
       <TabBar current={tab} onChange={setTab} />
     </>
   );

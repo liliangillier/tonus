@@ -7,5 +7,7 @@ coverage/
 .env.*
 !.env.example
 data/
+# Front-end source folder, not server data
+!apps/web/src/data/
 *.log
 .DS_Store

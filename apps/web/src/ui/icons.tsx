@@ -45,6 +45,47 @@ export const ProgressIcon = () => (
   </Icon>
 );
 
+/** Streak joker. */
+export const ShieldIcon = () => (
+  <svg
+    width="13"
+    height="13"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="var(--primary)"
+    strokeWidth="2.2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z" />
+  </svg>
+);
+
+/** Sugar joker. */
+export const CandyIcon = () => (
+  <svg
+    width="13"
+    height="13"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="var(--sugar)"
+    strokeWidth="2.2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <circle cx="12" cy="12" r="5" />
+    <path d="M7 12L3 9v6zM17 12l4-3v6z" />
+  </svg>
+);
+
+export const PlayIcon = () => (
+  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M7 4v16l13-8z" />
+  </svg>
+);
+
 export const KeyIcon = () => (
   <Icon size={20}>
     <circle cx="8" cy="15" r="4" />

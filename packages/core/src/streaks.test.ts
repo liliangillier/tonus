@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { addDays } from './dates';
-import { computeStreaks } from './streaks';
+import { createEvaluator } from './evaluate';
+import { computeStreaks, liveStreak } from './streaks';
 import {
   DAILY_ITEMS,
   VEG,
@@ -440,6 +441,26 @@ describe('mode pause', () => {
     );
     expect(outcome(larger, 'veg', '2027-01-25')).toBe('frozen');
     expect(larger.jokers).toBe(1);
+  });
+});
+
+describe('série affichée en direct', () => {
+  it('ajoute les jours validés pas encore arrêtés (veille avant midi et aujourd’hui)', () => {
+    const input = makeInput({ checkIns: checkDays('2027-01-04', 4, VEG) });
+    const now = '2027-01-07T09:00:00Z'; // jeudi 10:00 : arrêté jusqu'au mardi
+    const state = computeStreaks(input, now);
+    expect(state.habits.veg.current).toBe(2);
+    expect(liveStreak(createEvaluator(input), state, 'veg', '2027-01-07')).toBe(4);
+    expect(liveStreak(createEvaluator(input), state, 'veg', '2027-01-06')).toBe(3);
+  });
+
+  it('un jour pas encore coché n’ajoute rien, un jour de pause non plus', () => {
+    const input = makeInput({
+      checkIns: checkDays('2027-01-04', 2, VEG),
+      pauses: [{ start: '2027-01-06', end: '2027-01-06' }],
+    });
+    const state = computeStreaks(input, settledAfter('2027-01-05'));
+    expect(liveStreak(createEvaluator(input), state, 'veg', '2027-01-06')).toBe(2);
   });
 });
 
