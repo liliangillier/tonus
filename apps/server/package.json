@@ -1,0 +1,25 @@
+{
+  "name": "@libero/server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=../../.env src/main.ts",
+    "build": "node build.mjs",
+    "start": "node dist/main.js",
+    "typecheck": "tsc -p tsconfig.json",
+    "hash-password": "tsx src/scripts/hash-password.ts"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.1.6",
+    "@fastify/rate-limit": "^11.3.0",
+    "@fastify/static": "^11.0.0",
+    "@simplewebauthn/server": "^14.2.1",
+    "fastify": "^5.12.10"
+  },
+  "devDependencies": {
+    "@libero/core": "workspace:*",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.16"
+  }
+}
