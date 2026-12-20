@@ -1,0 +1,32 @@
+/* Design tokens, taken from the validated mock-ups (see CLAUDE.md, section Design). */
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --border: #e3e8ef;
+  --divider: #eef1f5;
+  --ink: #14213d;
+  --muted: #5b6b82;
+  --primary: #2f5fd0;
+  --primary-hover: #1f48a8;
+  --primary-soft: #eaf0fc;
+  --success: #2f9e6b;
+  --success-text: #23805a;
+  --success-soft: #e6f4ec;
+  --sugar: #c26a24;
+  --sugar-text: #a9561a;
+  --sugar-soft: #fdf0e5;
+  --unchecked: #c9d2de;
+  --danger-text: #b42318;
+
+  --font-title: 'Manrope', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  --radius-card: 16px;
+  --radius-field: 12px;
+  --radius-pill: 999px;
+
+  --gutter: 20px;
+  --section-gap: 14px;
+  --touch: 44px;
+  --tabbar-height: 72px;
+}

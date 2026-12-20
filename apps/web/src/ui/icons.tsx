@@ -1,0 +1,53 @@
+import type { ReactNode } from 'react';
+
+// Stroke icons (stroke 2), as in the mock-ups. Never emoji.
+function Icon({ size = 22, children }: { size?: number; children: ReactNode }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {children}
+    </svg>
+  );
+}
+
+export const TodayIcon = () => (
+  <Icon>
+    <rect x="4" y="4" width="16" height="16" rx="4" />
+    <path d="M8.5 12l2.5 2.5 4.5-5" />
+  </Icon>
+);
+
+export const MenusIcon = () => (
+  <Icon>
+    <path d="M7 3v8M5 3v4a2 2 0 004 0V3M7 11v10M17 21V3c-2 1-3 4-3 7h3" />
+  </Icon>
+);
+
+export const TrainingIcon = () => (
+  <Icon>
+    <circle cx="12" cy="5" r="2" />
+    <path d="M4 11h16M12 7v7l-4 7M12 14l4 7" />
+  </Icon>
+);
+
+export const ProgressIcon = () => (
+  <Icon>
+    <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+  </Icon>
+);
+
+export const KeyIcon = () => (
+  <Icon size={20}>
+    <circle cx="8" cy="15" r="4" />
+    <path d="M10.8 12.2L20 3M16 7l3 3M14 9l2 2" />
+  </Icon>
+);
