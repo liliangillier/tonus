@@ -1,5 +1,5 @@
 {
-  "name": "@libero/server",
+  "name": "@tonus/server",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -18,7 +18,7 @@
     "fastify": "^5.12.10"
   },
   "devDependencies": {
-    "@libero/core": "workspace:*",
+    "@tonus/core": "workspace:*",
     "esbuild": "^0.28.2",
     "tsx": "^4.23.16"
   }

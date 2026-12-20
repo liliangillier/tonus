@@ -1,6 +1,6 @@
-# Libéro — app de résolutions 2027
+# Tonus — app de résolutions 2027
 
-Nom provisoire. App personnelle (un seul utilisateur) qui transforme les résolutions
+App personnelle (un seul utilisateur) qui transforme les résolutions
 2027 en un pointage quotidien de moins de 30 secondes, motivé par des séries avec jokers :
 plus de légumes, moins de sucre et de grignotage, gainage pour jouer libéro au volley,
 suivi du poids et du tour de taille.
@@ -111,7 +111,7 @@ Un seul thème, clair. Valeurs reprises des maquettes :
 
 ```
 APP_ORIGIN=https://tonus.rataxes.fr     # aussi le domaine des passkeys : ne plus le changer
-APP_PASSWORD_HASH=       # pnpm --filter @libero/server hash-password
+APP_PASSWORD_HASH=       # pnpm --filter @tonus/server hash-password
 MEALIE_URL=https://mealie.rataxes.fr
 MEALIE_TOKEN=            # jeton d'un utilisateur Mealie dédié à l'app
 SESSION_SECRET=          # au moins 32 caractères

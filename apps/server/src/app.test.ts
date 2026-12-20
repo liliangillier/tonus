@@ -9,7 +9,7 @@ import { loadConfig } from './config';
 import { openDb } from './db';
 import { SESSION_COOKIE } from './routes/auth';
 
-const ORIGIN = 'https://libero.example.fr';
+const ORIGIN = 'https://tonus.example.fr';
 const PASSWORD = 'correct horse battery staple';
 let passwordHash: string;
 
@@ -144,7 +144,7 @@ describe('authentication', () => {
     });
     expect(res.statusCode).toBe(200);
     const options = res.json();
-    expect(options.rp).toEqual({ name: 'Libéro', id: 'libero.example.fr' });
+    expect(options.rp).toEqual({ name: 'Tonus', id: 'tonus.example.fr' });
     expect(options.challenge).toEqual(expect.any(String));
     expect(options.authenticatorSelection.residentKey).toBe('required');
   });
@@ -157,7 +157,7 @@ describe('authentication', () => {
       headers: { origin: ORIGIN },
     });
     expect(res.statusCode).toBe(200);
-    expect(res.json()).toMatchObject({ rpId: 'libero.example.fr', userVerification: 'required' });
+    expect(res.json()).toMatchObject({ rpId: 'tonus.example.fr', userVerification: 'required' });
   });
 
   it('refuses an unknown passkey', async () => {
@@ -197,9 +197,9 @@ describe('cross-site protection', () => {
 
 describe('static front-end', () => {
   function webDist() {
-    const dir = mkdtempSync(join(tmpdir(), 'libero-web-'));
+    const dir = mkdtempSync(join(tmpdir(), 'tonus-web-'));
     mkdirSync(join(dir, 'assets'));
-    writeFileSync(join(dir, 'index.html'), '<!doctype html><title>Libéro</title>');
+    writeFileSync(join(dir, 'index.html'), '<!doctype html><title>Tonus</title>');
     writeFileSync(join(dir, 'sw.js'), 'self.addEventListener("install", () => {});');
     writeFileSync(join(dir, 'assets', 'app-abc123.js'), 'console.log(1);');
     return dir;
@@ -209,7 +209,7 @@ describe('static front-end', () => {
     await start({ WEB_DIST: webDist() });
     const res = await app.inject('/progres');
     expect(res.statusCode).toBe(200);
-    expect(res.body).toContain('<title>Libéro</title>');
+    expect(res.body).toContain('<title>Tonus</title>');
     expect(res.headers['cache-control']).toBe('no-cache');
   });
 

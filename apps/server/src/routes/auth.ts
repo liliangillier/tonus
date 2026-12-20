@@ -13,10 +13,10 @@ import { verifyPassword } from '../auth/password.js';
 import { SESSION_DURATION_MS, type SessionStore } from '../auth/sessions.js';
 import type { Config } from '../config.js';
 
-export const SESSION_COOKIE = 'libero_session';
+export const SESSION_COOKIE = 'tonus_session';
 
 // The app has a single user: a fixed WebAuthn user handle is enough.
-const USER_ID = new Uint8Array(createHash('sha256').update('libero-user').digest().subarray(0, 16));
+const USER_ID = new Uint8Array(createHash('sha256').update('tonus-user').digest().subarray(0, 16));
 
 export interface AuthDeps {
   config: Config;
@@ -91,10 +91,10 @@ export function authRoutes({ config, sessions, passkeys, now }: AuthDeps): Fasti
     // Passkey registration: only once logged in (with the password the first time).
     app.post('/api/auth/passkey/register/options', async () => {
       const options = await generateRegistrationOptions({
-        rpName: 'Libéro',
+        rpName: 'Tonus',
         rpID: config.rpId,
-        userName: 'libero',
-        userDisplayName: 'Libéro',
+        userName: 'tonus',
+        userDisplayName: 'Tonus',
         userID: USER_ID,
         attestationType: 'none',
         excludeCredentials: passkeys.list().map(({ id, transports }) => ({

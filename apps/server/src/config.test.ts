@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { ConfigError, loadConfig } from './config';
 
 const base = {
-  APP_ORIGIN: 'https://libero.example.fr',
+  APP_ORIGIN: 'https://tonus.example.fr',
   SESSION_SECRET: 'x'.repeat(32),
   APP_PASSWORD_HASH: 'scrypt$131072$8$1$salt$hash',
 };
@@ -10,8 +10,8 @@ const base = {
 describe('loadConfig', () => {
   it('reads a complete environment with defaults', () => {
     const config = loadConfig(base);
-    expect(config.appOrigin).toBe('https://libero.example.fr');
-    expect(config.rpId).toBe('libero.example.fr');
+    expect(config.appOrigin).toBe('https://tonus.example.fr');
+    expect(config.rpId).toBe('tonus.example.fr');
     expect(config.dataDir).toBe('/data');
     expect(config.port).toBe(3000);
     expect(config.trustProxy).toBe(0);
@@ -20,8 +20,8 @@ describe('loadConfig', () => {
   });
 
   it('strips a trailing slash from APP_ORIGIN', () => {
-    expect(loadConfig({ ...base, APP_ORIGIN: 'https://libero.example.fr/' }).appOrigin).toBe(
-      'https://libero.example.fr',
+    expect(loadConfig({ ...base, APP_ORIGIN: 'https://tonus.example.fr/' }).appOrigin).toBe(
+      'https://tonus.example.fr',
     );
   });
 
@@ -31,7 +31,7 @@ describe('loadConfig', () => {
   });
 
   it('refuses plain http except on localhost', () => {
-    expect(() => loadConfig({ ...base, APP_ORIGIN: 'http://libero.example.fr' })).toThrow(/https/);
+    expect(() => loadConfig({ ...base, APP_ORIGIN: 'http://tonus.example.fr' })).toThrow(/https/);
     const local = loadConfig({ ...base, APP_ORIGIN: 'http://localhost:5173' });
     expect(local.rpId).toBe('localhost');
     expect(local.secureCookies).toBe(false);

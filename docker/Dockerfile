@@ -13,9 +13,9 @@ COPY packages/core/package.json packages/core/
 RUN pnpm install --frozen-lockfile
 
 COPY . .
-RUN pnpm --filter @libero/web build \
- && pnpm --filter @libero/server build \
- && pnpm --filter @libero/server deploy --prod /out
+RUN pnpm --filter @tonus/web build \
+ && pnpm --filter @tonus/server build \
+ && pnpm --filter @tonus/server deploy --prod /out
 
 
 FROM node:24-alpine

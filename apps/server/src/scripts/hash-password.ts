@@ -1,6 +1,6 @@
 /**
  * Prints the APP_PASSWORD_HASH value for a password.
- * Usage: pnpm --filter @libero/server hash-password
+ * Usage: pnpm --filter @tonus/server hash-password
  * The password is read from standard input, so it does not end up in the shell history.
  */
 import { createInterface } from 'node:readline/promises';

@@ -1,5 +1,5 @@
 /**
- * Pure business rules for Libéro: streaks, jokers, catch-up, pause, progression.
+ * Pure business rules for Tonus: streaks, jokers, catch-up, pause, progression.
  * No DOM, no network. Implemented in lot 1.
  */
 

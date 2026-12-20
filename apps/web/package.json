@@ -1,5 +1,5 @@
 {
-  "name": "@libero/web",
+  "name": "@tonus/web",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -13,7 +13,7 @@
   "dependencies": {
     "@fontsource/inter": "^5.3.2",
     "@fontsource/manrope": "^5.3.2",
-    "@libero/core": "workspace:*",
+    "@tonus/core": "workspace:*",
     "@simplewebauthn/browser": "^14.2.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

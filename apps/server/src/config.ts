@@ -1,13 +1,13 @@
 import { join } from 'node:path';
 
 export interface Config {
-  /** Public origin of the app, e.g. https://libero.example.fr. Also the passkey relying party. */
+  /** Public origin of the app, e.g. https://tonus.example.fr. Also the passkey relying party. */
   appOrigin: string;
   /** Passkey relying party ID: the host name of appOrigin. */
   rpId: string;
   /** Secret used to sign the session cookie. */
   sessionSecret: string;
-  /** Hash of the single user's password, produced by `pnpm --filter @libero/server hash-password`. */
+  /** Hash of the single user's password, produced by `pnpm --filter @tonus/server hash-password`. */
   passwordHash: string;
   /** Folder holding the SQLite database (sessions, passkeys) and the backups. */
   dataDir: string;
@@ -68,7 +68,7 @@ export function loadConfig(env: Env = process.env): Config {
   const passwordHash = required(env, 'APP_PASSWORD_HASH');
   if (!passwordHash.startsWith('scrypt$')) {
     throw new ConfigError(
-      'APP_PASSWORD_HASH doit venir de `pnpm --filter @libero/server hash-password`',
+      'APP_PASSWORD_HASH doit venir de `pnpm --filter @tonus/server hash-password`',
     );
   }
 

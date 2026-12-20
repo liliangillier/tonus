@@ -1,4 +1,4 @@
-import { APP_TIME_ZONE } from '@libero/core';
+import { APP_TIME_ZONE } from '@tonus/core';
 import { useEffect, useState } from 'react';
 import { LoginScreen } from './auth/LoginScreen';
 import { checkSession, registerPasskey, type SessionState } from './auth/session';

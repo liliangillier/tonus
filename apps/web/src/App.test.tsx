@@ -24,7 +24,7 @@ describe('App', () => {
   it('asks to sign in on a new device', async () => {
     mockFetch(() => json({ authenticated: false }));
     render(<App />);
-    expect(await screen.findByRole('heading', { name: 'Libéro' })).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: 'Tonus' })).toBeTruthy();
     expect(screen.getByLabelText('Mot de passe')).toBeTruthy();
   });
 
@@ -33,7 +33,7 @@ describe('App', () => {
     render(<App />);
     expect(await screen.findByRole('heading', { name: 'Aujourd’hui' })).toBeTruthy();
     expect(screen.getByRole('navigation', { name: 'Navigation principale' })).toBeTruthy();
-    expect(localStorage.getItem('libero.signedIn')).toBe('1');
+    expect(localStorage.getItem('tonus.signedIn')).toBe('1');
   });
 
   it('suggests a passkey when none is registered', async () => {
@@ -43,14 +43,14 @@ describe('App', () => {
   });
 
   it('opens offline on a device that already signed in', async () => {
-    localStorage.setItem('libero.signedIn', '1');
+    localStorage.setItem('tonus.signedIn', '1');
     mockFetch(() => Promise.reject(new TypeError('Failed to fetch')));
     render(<App />);
     expect(await screen.findByRole('heading', { name: 'Aujourd’hui' })).toBeTruthy();
   });
 
   it('keeps the device signed in when the server is down', async () => {
-    localStorage.setItem('libero.signedIn', '1');
+    localStorage.setItem('tonus.signedIn', '1');
     mockFetch(() => json({}, 502));
     render(<App />);
     expect(await screen.findByRole('heading', { name: 'Aujourd’hui' })).toBeTruthy();
@@ -63,10 +63,10 @@ describe('App', () => {
   });
 
   it('forgets the device when the server says the session is gone', async () => {
-    localStorage.setItem('libero.signedIn', '1');
+    localStorage.setItem('tonus.signedIn', '1');
     mockFetch(() => json({ authenticated: false }));
     render(<App />);
     expect(await screen.findByLabelText('Mot de passe')).toBeTruthy();
-    expect(localStorage.getItem('libero.signedIn')).toBeNull();
+    expect(localStorage.getItem('tonus.signedIn')).toBeNull();
   });
 });

@@ -1,19 +1,19 @@
 services:
-  libero:
+  tonus:
     build:
       context: ..
       dockerfile: docker/Dockerfile
-    image: libero:latest
+    image: tonus:latest
     restart: unless-stopped
     env_file: ../.env
     environment:
       TZ: Europe/Paris
     volumes:
-      - libero-data:/data
+      - tonus-data:/data
     # Only reachable from the host: nginx on the host handles HTTPS (required for a PWA)
     # and forwards to this port (see docker/nginx/). Set TRUST_PROXY=1 in .env.
     ports:
-      - '127.0.0.1:${LIBERO_PORT:-3000}:3000'
+      - '127.0.0.1:${TONUS_PORT:-3000}:3000'
 
 volumes:
-  libero-data:
+  tonus-data:

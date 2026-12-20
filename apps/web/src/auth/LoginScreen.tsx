@@ -44,7 +44,7 @@ export function LoginScreen({ onSignedIn }: { onSignedIn: () => void }) {
     <main className="screen login">
       <header className="screen-header">
         <span className="overline">Résolutions 2027</span>
-        <h1>Libéro</h1>
+        <h1>Tonus</h1>
       </header>
 
       {browserSupportsWebAuthn() && (

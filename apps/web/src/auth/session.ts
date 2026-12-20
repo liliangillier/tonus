@@ -11,7 +11,7 @@ import { api, ApiError, post } from '../api';
  * This flag remembers that this device has signed in; the httpOnly cookie remains
  * the only proof of identity for the server.
  */
-const DEVICE_FLAG = 'libero.signedIn';
+const DEVICE_FLAG = 'tonus.signedIn';
 
 export const rememberedSignIn = () => localStorage.getItem(DEVICE_FLAG) === '1';
 

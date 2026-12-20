@@ -1,4 +1,4 @@
-// Bundles the server into dist/main.js. Workspace packages (@libero/core) are bundled in;
+// Bundles the server into dist/main.js. Workspace packages (@tonus/core) are bundled in;
 // npm dependencies stay external and are installed in the Docker image.
 import { build } from 'esbuild';
 import { readFileSync } from 'node:fs';

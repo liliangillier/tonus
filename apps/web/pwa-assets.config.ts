@@ -1,6 +1,6 @@
 import { defineConfig, minimal2023Preset } from '@vite-pwa/assets-generator/config';
 
-// Regenerate the PNG icons with `pnpm --filter @libero/web icons` after changing public/icon.svg.
+// Regenerate the PNG icons with `pnpm --filter @tonus/web icons` after changing public/icon.svg.
 export default defineConfig({
   headLinkOptions: { preset: '2023' },
   preset: {

@@ -15,8 +15,8 @@ export default defineConfig({
       includeAssets: ['favicon.ico', 'apple-touch-icon-180x180.png', 'icon.svg'],
       manifest: {
         id: '/',
-        name: 'Libéro',
-        short_name: 'Libéro',
+        name: 'Tonus',
+        short_name: 'Tonus',
         description: 'Résolutions 2027 : pointage quotidien, séries et gainage.',
         lang: 'fr',
         start_url: '/',
