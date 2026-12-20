@@ -10,8 +10,9 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      // External script rather than inline: keeps the Content-Security-Policy strict.
-      injectRegister: 'script-defer',
+      // Registered from our bundle (src/pwa.ts), not an inline script: keeps the
+      // Content-Security-Policy strict, and lets the installed app check for updates.
+      injectRegister: false,
       includeAssets: ['favicon.ico', 'apple-touch-icon-180x180.png', 'icon.svg'],
       manifest: {
         id: '/',

@@ -9,9 +9,11 @@ import './styles/global.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
+import { setUpServiceWorker } from './pwa';
 
 // Ask the browser not to evict our IndexedDB data under storage pressure.
 void navigator.storage?.persist?.();
+setUpServiceWorker();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
