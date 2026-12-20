@@ -4,7 +4,7 @@ import { ConfigError, loadConfig } from './config';
 const base = {
   APP_ORIGIN: 'https://tonus.example.fr',
   SESSION_SECRET: 'x'.repeat(32),
-  APP_PASSWORD_HASH: 'scrypt$131072$8$1$salt$hash',
+  APP_PASSWORD_HASH: `scrypt:131072:8:1:c2FsdHNhbHRzYWx0c2FsdA:${'h'.repeat(43)}`,
 };
 
 describe('loadConfig', () => {
@@ -49,6 +49,18 @@ describe('loadConfig', () => {
 
   it('refuses a password hash in the wrong format', () => {
     expect(() => loadConfig({ ...base, APP_PASSWORD_HASH: 'motdepasse' })).toThrow(ConfigError);
+  });
+
+  it('accepts the older $-separated hash format', () => {
+    const legacy = base.APP_PASSWORD_HASH.replaceAll(':', '$');
+    expect(loadConfig({ ...base, APP_PASSWORD_HASH: legacy }).passwordHash).toBe(legacy);
+  });
+
+  it('refuses a hash truncated by Docker Compose interpolating its $ signs', () => {
+    // `scrypt$131072$8$1$salt$hash` unquoted in .env: Compose drops `$salt` and `$hash`.
+    expect(() => loadConfig({ ...base, APP_PASSWORD_HASH: 'scrypt$131072$8$1' })).toThrow(
+      ConfigError,
+    );
   });
 
   it('refuses a non-numeric port', () => {

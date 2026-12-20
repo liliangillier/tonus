@@ -66,7 +66,7 @@ export function loadConfig(env: Env = process.env): Config {
   }
 
   const passwordHash = required(env, 'APP_PASSWORD_HASH');
-  if (!passwordHash.startsWith('scrypt$')) {
+  if (!/^scrypt[:$]\d+[:$]\d+[:$]\d+[:$][\w-]+[:$][\w-]{43}$/.test(passwordHash)) {
     throw new ConfigError(
       'APP_PASSWORD_HASH doit venir de `pnpm --filter @tonus/server hash-password`',
     );
