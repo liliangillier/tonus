@@ -110,16 +110,25 @@ Un seul thème, clair. Valeurs reprises des maquettes :
 ## Variables d'environnement (serveur)
 
 ```
-APP_ORIGIN=https://<domaine-de-l-app>
+APP_ORIGIN=https://<domaine-de-l-app>   # aussi le domaine des passkeys
+APP_PASSWORD_HASH=       # pnpm --filter @libero/server hash-password
 MEALIE_URL=https://<ton-mealie>
 MEALIE_TOKEN=            # jeton d'un utilisateur Mealie dédié à l'app
-SESSION_SECRET=
+SESSION_SECRET=          # au moins 32 caractères
 VAPID_PUBLIC_KEY=
 VAPID_PRIVATE_KEY=
 VAPID_SUBJECT=mailto:<ton-email>
+DATA_DIR=/data           # base SQLite du serveur (sessions, passkeys)
 BACKUP_DIR=/data/backups
+TRUST_PROXY=1            # nombre de reverse proxies devant le serveur
 TZ=Europe/Paris
 ```
+
+Compte unique : connexion par mot de passe (haché dans `APP_PASSWORD_HASH`), puis passkey
+enregistrée depuis l'app. Session de 1 an glissant, cookie `httpOnly`, `SameSite=Strict`,
+limité à `/api`. Toute requête `/api` qui modifie quelque chose doit porter
+`Origin: APP_ORIGIN`. Toutes les routes `/api` exigent une session, sauf celles marquées
+`config: { public: true }`.
 
 ## Mealie
 

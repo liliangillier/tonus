@@ -1,0 +1,19 @@
+services:
+  libero:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: libero:latest
+    restart: unless-stopped
+    env_file: ../.env
+    environment:
+      TZ: Europe/Paris
+    volumes:
+      - libero-data:/data
+    # Only reachable from the host: the reverse proxy in front of the app handles HTTPS
+    # (required for a PWA) and forwards to this port. Set TRUST_PROXY=1 in .env.
+    ports:
+      - '127.0.0.1:3000:3000'
+
+volumes:
+  libero-data:

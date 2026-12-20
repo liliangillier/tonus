@@ -12,7 +12,10 @@ const TITLES: Record<Tab, string> = {
 };
 
 const PLACEHOLDERS: Record<Tab, { title: string; sub: string }> = {
-  today: { title: 'Le pointage arrive bientôt', sub: 'Les cases du jour, les séries et les jokers.' },
+  today: {
+    title: 'Le pointage arrive bientôt',
+    sub: 'Les cases du jour, les séries et les jokers.',
+  },
   menus: { title: 'Les menus arrivent le 15 janvier', sub: 'La semaine de repas depuis Mealie.' },
   training: { title: 'Les séances arrivent bientôt', sub: 'Séances A, B et C guidées.' },
   progress: { title: 'Les progrès arrivent bientôt', sub: 'Poids, tour de taille et séries.' },

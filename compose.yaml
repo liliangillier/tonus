@@ -1,0 +1,3 @@
+# Lets `docker compose up -d --build` work from the repository root.
+include:
+  - docker/docker-compose.yml

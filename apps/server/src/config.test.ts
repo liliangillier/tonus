@@ -31,9 +31,7 @@ describe('loadConfig', () => {
   });
 
   it('refuses plain http except on localhost', () => {
-    expect(() => loadConfig({ ...base, APP_ORIGIN: 'http://libero.example.fr' })).toThrow(
-      /https/,
-    );
+    expect(() => loadConfig({ ...base, APP_ORIGIN: 'http://libero.example.fr' })).toThrow(/https/);
     const local = loadConfig({ ...base, APP_ORIGIN: 'http://localhost:5173' });
     expect(local.rpId).toBe('localhost');
     expect(local.secureCookies).toBe(false);

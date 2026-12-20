@@ -12,7 +12,9 @@ function message(error: unknown): string {
   if (error instanceof DOMException && error.name === 'NotAllowedError') {
     return 'Connexion annulée.';
   }
-  return navigator.onLine ? 'Connexion impossible. Réessaie.' : 'Pas de réseau : connecte-toi une première fois en ligne.';
+  return navigator.onLine
+    ? 'Connexion impossible. Réessaie.'
+    : 'Pas de réseau : connecte-toi une première fois en ligne.';
 }
 
 export function LoginScreen({ onSignedIn }: { onSignedIn: () => void }) {
