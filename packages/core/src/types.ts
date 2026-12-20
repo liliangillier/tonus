@@ -56,12 +56,28 @@ export interface Pause {
   end: LocalDate;
 }
 
-export interface Settings {
+/** The thresholds of the habits, editable in the settings. */
+export interface Thresholds {
+  /** Meals with vegetables needed to validate the day: lunch and dinner (2), or either (1). */
+  vegMealsPerDay: 1 | 2;
+  coreSessionsPerWeek: number;
+  sugarJokersPerWeek: number;
+}
+
+/**
+ * New thresholds from a Monday on. Streaks are recomputed from the whole history, so a
+ * change never applies to weeks already started: past weeks keep the values they had.
+ */
+export interface ThresholdChange extends Thresholds {
+  from: LocalDate;
+}
+
+export interface Settings extends Thresholds {
   /** First day tracked. Nothing before it is settled; its week is prorated. */
   startDate: LocalDate;
   pauseDaysPerYear: number;
-  coreSessionsPerWeek: number;
-  sugarJokersPerWeek: number;
+  /** Later threshold changes; the fields above hold the values in force at the start. */
+  thresholdChanges?: readonly ThresholdChange[];
   /** Days on which a core session is planned (shown in the Today ring). */
   coreDays: readonly IsoWeekday[];
   /** Day of the weekly weigh-in (shown in the Today ring, morning reminder). */
@@ -71,6 +87,7 @@ export interface Settings {
 
 export const DEFAULT_SETTINGS: Omit<Settings, 'startDate'> = {
   pauseDaysPerYear: 14,
+  vegMealsPerDay: 2,
   coreSessionsPerWeek: 3,
   sugarJokersPerWeek: 2,
   coreDays: [1, 3, 5],

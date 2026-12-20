@@ -10,6 +10,7 @@ import {
   liveStreak,
   startOfWeek,
   suggestNextSession,
+  thresholdsOn,
   weekProgress,
   type CheckItem,
   type LocalDate,
@@ -17,7 +18,7 @@ import {
 } from '@tonus/core';
 import { useMemo, useState, type ReactNode } from 'react';
 import { setCheck, useCoreInput, useSessions } from '../data/store';
-import { CandyIcon, PlayIcon, ShieldIcon } from '../ui/icons';
+import { CandyIcon, GearIcon, PlayIcon, ShieldIcon } from '../ui/icons';
 import { formatDecimal } from '../ui/numbers';
 import { WeighingSheet } from '../weighing/WeighingSheet';
 import { CheckRow } from './CheckRow';
@@ -41,10 +42,12 @@ function dateLabel(date: LocalDate) {
 export function TodayScreen({
   now,
   onStartTraining,
+  onOpenSettings,
   children,
 }: {
   now: Date;
   onStartTraining: (session: SessionType) => void;
+  onOpenSettings?: () => void;
   children?: ReactNode;
 }) {
   const input = useCoreInput();
@@ -72,7 +75,7 @@ export function TodayScreen({
   const { index } = evaluator;
   const ring = dayProgress(input, date);
   const week = weekProgress(input, date);
-  const perWeek = input.settings.sugarJokersPerWeek;
+  const perWeek = thresholdsOn(input.settings, date).sugarJokersPerWeek;
   const live = (habit: 'veg' | 'noSnack' | 'noSugar') =>
     liveStreak(evaluator, streaks, habit, date);
 
@@ -103,9 +106,21 @@ export function TodayScreen({
 
   return (
     <main className="screen">
-      <header className="screen-header">
-        <span className="overline">{dateLabel(date)}</span>
-        <h1>{isYesterday ? 'Hier' : 'Aujourd’hui'}</h1>
+      <header className="screen-header screen-header-row today-header">
+        <div>
+          <span className="overline">{dateLabel(date)}</span>
+          <h1>{isYesterday ? 'Hier' : 'Aujourd’hui'}</h1>
+        </div>
+        {onOpenSettings && (
+          <button
+            type="button"
+            className="icon-button"
+            aria-label="Réglages"
+            onClick={onOpenSettings}
+          >
+            <GearIcon />
+          </button>
+        )}
       </header>
 
       {days.length > 1 && (

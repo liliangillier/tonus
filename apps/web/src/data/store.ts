@@ -1,14 +1,25 @@
 import {
+  addDays,
   DEFAULT_SETTINGS,
   isEditable,
   todayInParis,
+  validatePause,
   type CheckItem,
   type CompletedSession,
   type CoreInput,
   type LocalDate,
+  type PauseError,
+  type Settings,
 } from '@tonus/core';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { db } from './db';
+import { db, DEFAULT_REMINDERS, type MetaRow, type Reminders } from './db';
+
+/** Stored settings completed with the defaults of fields added since they were written. */
+function readSettings(row: MetaRow | undefined): Settings {
+  return row?.key === 'settings'
+    ? { ...DEFAULT_SETTINGS, ...row.value }
+    : { ...DEFAULT_SETTINGS, startDate: todayInParis(new Date()) };
+}
 
 /** Everything the rules need, kept up to date with the database. Undefined while loading. */
 export function useCoreInput(): CoreInput | undefined {
@@ -19,15 +30,56 @@ export function useCoreInput(): CoreInput | undefined {
       db.weighings.toArray(),
       db.pauses.toArray(),
     ]);
-    return {
-      settings:
-        meta?.key === 'settings'
-          ? meta.value
-          : { ...DEFAULT_SETTINGS, startDate: todayInParis(new Date()) },
-      checkIns,
-      weighings,
-      pauses,
-    };
+    return { settings: readSettings(meta), checkIns, weighings, pauses };
+  });
+}
+
+/** Changes the settings from their current stored value. */
+export async function updateSettings(change: (settings: Settings) => Settings) {
+  await db.transaction('rw', db.meta, async () => {
+    const settings = readSettings(await db.meta.get('settings'));
+    await db.meta.put({ key: 'settings', value: change(settings) });
+  });
+}
+
+export function useReminders(): Reminders | undefined {
+  return useLiveQuery(async () => {
+    const row = await db.meta.get('reminders');
+    return row?.key === 'reminders' ? row.value : DEFAULT_REMINDERS;
+  });
+}
+
+export async function saveReminders(reminders: Reminders) {
+  await db.meta.put({ key: 'reminders', value: reminders });
+}
+
+/** Starts a pause today for `days` days. Returns why it was refused, or null. */
+export async function startPause(days: number, now = new Date()): Promise<PauseError | null> {
+  const today = todayInParis(now);
+  const candidate = { start: today, end: addDays(today, days - 1) };
+  return db.transaction('rw', db.pauses, db.meta, async () => {
+    const [pauses, settings] = await Promise.all([
+      db.pauses.toArray(),
+      db.meta.get('settings').then(readSettings),
+    ]);
+    const error = validatePause(candidate, pauses, settings.pauseDaysPerYear, now);
+    if (error) return error;
+    await db.pauses.add(candidate);
+    return null;
+  });
+}
+
+/**
+ * Ends the current pause: today is active again. Days already paused stay paused, so a
+ * resumed pause never changes a day whose outcome is known.
+ */
+export async function endPause(now = new Date()) {
+  const today = todayInParis(now);
+  await db.transaction('rw', db.pauses, async () => {
+    const current = (await db.pauses.toArray()).find((p) => p.start <= today && today <= p.end);
+    if (current?.id === undefined) return;
+    if (current.start >= today) await db.pauses.delete(current.id);
+    else await db.pauses.update(current.id, { end: addDays(today, -1) });
   });
 }
 

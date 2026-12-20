@@ -20,8 +20,20 @@ export type CheckInRow = CheckIn & { id?: number; recordedAt: string };
 export type WeighingRow = Weighing & { id?: number; recordedAt: string };
 export type PauseRow = Pause & { id?: number };
 export type SessionRow = CompletedSession & { id?: number; completedAt: string };
+/** Reminder preferences, sent to the server's Web Push service (lot 6). Times are "HH:MM". */
+export interface Reminders {
+  evening: { enabled: boolean; time: string };
+  weighIn: { enabled: boolean; time: string };
+}
+
+export const DEFAULT_REMINDERS: Reminders = {
+  evening: { enabled: true, time: '21:00' },
+  weighIn: { enabled: true, time: '07:30' },
+};
+
 export type MetaRow =
   | { key: 'settings'; value: Settings }
+  | { key: 'reminders'; value: Reminders }
   /** Starting values of the exercises, set at the first session of each type. */
   | { key: 'trainingStart'; value: Record<string, number> };
 

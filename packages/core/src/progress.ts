@@ -5,6 +5,7 @@
 import { addDays, eachDay, isoWeekday, startOfWeek } from './dates';
 import { createEvaluator } from './evaluate';
 import { sugarJokersUsedInWeek } from './sugar';
+import { thresholdsOn } from './thresholds';
 import type { CoreInput, LocalDate } from './types';
 
 export type RingItemId = 'vegLunch' | 'vegDinner' | 'noSnack' | 'noSugar' | 'core' | 'weighIn';
@@ -67,7 +68,8 @@ export function weekProgress(input: CoreInput, date: LocalDate): WeekProgress {
     },
     sugarJokersLeft: Math.max(
       0,
-      input.settings.sugarJokersPerWeek - sugarJokersUsedInWeek(evaluator.index, weekStart),
+      thresholdsOn(input.settings, weekStart).sugarJokersPerWeek -
+        sugarJokersUsedInWeek(evaluator.index, weekStart),
     ),
     volley: days.filter((d) => evaluator.index.isChecked(d, 'volley')).length,
   };

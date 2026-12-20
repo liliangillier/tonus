@@ -3,6 +3,7 @@ import { LoginScreen } from './auth/LoginScreen';
 import { checkSession, registerPasskey, type SessionState } from './auth/session';
 import { useNow } from './data/useNow';
 import { ProgressScreen } from './progress/ProgressScreen';
+import { SettingsScreen } from './settings/SettingsScreen';
 import { TodayScreen } from './today/TodayScreen';
 import { TrainingFlow, type TrainingRoute } from './training/TrainingFlow';
 import { TabBar, type Tab } from './ui/TabBar';
@@ -65,6 +66,7 @@ export function App() {
   const [session, setSession] = useState<SessionState>();
   const [tab, setTab] = useState<Tab>('today');
   const [training, setTraining] = useState<TrainingRoute>({ view: 'home' });
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const now = useNow();
 
   const refresh = () => {
@@ -74,6 +76,8 @@ export function App() {
 
   if (!session) return null;
   if (!session.signedIn) return <LoginScreen onSignedIn={refresh} />;
+
+  if (settingsOpen) return <SettingsScreen now={now} onBack={() => setSettingsOpen(false)} />;
 
   const openTab = (next: Tab) => {
     // Leaving a finished session behind: the Training tab opens on its list again.
@@ -92,6 +96,7 @@ export function App() {
             setTraining({ view: 'setup', session: sessionType });
             setTab('training');
           }}
+          onOpenSettings={() => setSettingsOpen(true)}
         >
           {session.passkeys === 0 && <PasskeyPrompt onDone={refresh} />}
         </TodayScreen>

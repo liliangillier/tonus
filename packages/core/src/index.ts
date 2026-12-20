@@ -14,3 +14,4 @@ export * from './training';
 export * from './catalog';
 export * from './plan';
 export * from './trend';
+export * from './thresholds';

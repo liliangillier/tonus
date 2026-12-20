@@ -6,6 +6,7 @@ import { indexCheckIns, isRecordedInTime, type CheckInIndex } from './catchup';
 import { addDays, eachDay, startOfWeek } from './dates';
 import { effectivePauseDays } from './pause';
 import { validSugarJokerDays } from './sugar';
+import { thresholdsOn } from './thresholds';
 import type { CoreInput, DailyHabitId, HabitId, LocalDate, WeeklyHabitId } from './types';
 
 /** Minimum active days in a week for the weigh-in and the vegetable challenge to be due. */
@@ -34,7 +35,10 @@ export function createEvaluator(input: CoreInput): Evaluator {
   const { settings } = input;
   const index = indexCheckIns(input.checkIns);
   const paused = effectivePauseDays(input.pauses, settings.pauseDaysPerYear);
-  const sugarJokerDays = validSugarJokerDays(index, settings.sugarJokersPerWeek);
+  const sugarJokerDays = validSugarJokerDays(
+    index,
+    (weekStart) => thresholdsOn(settings, weekStart).sugarJokersPerWeek,
+  );
   const inactive = new Set(settings.inactiveHabits ?? []);
 
   const weighings = input.weighings.filter((w) => isRecordedInTime(w.date, w.recordedAt));
@@ -51,7 +55,12 @@ export function createEvaluator(input: CoreInput): Evaluator {
     const active = activeDaysInWeek(weekStart);
     if (habit === 'core') {
       if (active === 0) return { due: false };
-      return { due: true, target: Math.ceil((settings.coreSessionsPerWeek * active) / 7) };
+      return {
+        due: true,
+        target: Math.ceil(
+          (thresholdsOn(settings, startOfWeek(weekStart)).coreSessionsPerWeek * active) / 7,
+        ),
+      };
     }
     return active >= MIN_ACTIVE_DAYS_FOR_WEEKLY_TASKS ? { due: true, target: 1 } : { due: false };
   };
@@ -76,8 +85,10 @@ export function createEvaluator(input: CoreInput): Evaluator {
     hasValidSugarJoker,
     isDailyValidated: (habit, date) => {
       switch (habit) {
-        case 'veg':
-          return index.isChecked(date, 'vegLunch') && index.isChecked(date, 'vegDinner');
+        case 'veg': {
+          const meals = [index.isChecked(date, 'vegLunch'), index.isChecked(date, 'vegDinner')];
+          return meals.filter(Boolean).length >= thresholdsOn(settings, date).vegMealsPerDay;
+        }
         case 'noSnack':
           return index.isChecked(date, 'noSnack');
         case 'noSugar':
