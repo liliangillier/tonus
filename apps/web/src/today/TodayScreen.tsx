@@ -17,6 +17,7 @@ import {
   type SessionType,
 } from '@tonus/core';
 import { useMemo, useState, type ReactNode } from 'react';
+import { isRodage } from '../data/launch';
 import { setCheck, useCoreInput, useSessions } from '../data/store';
 import { CandyIcon, GearIcon, PlayIcon, ShieldIcon } from '../ui/icons';
 import { formatDecimal } from '../ui/numbers';
@@ -122,6 +123,13 @@ export function TodayScreen({
           </button>
         )}
       </header>
+
+      {isRodage(today) && (
+        <p className="rodage" role="note">
+          <strong>Rodage</strong> · les pointages de décembre seront effacés le 1er janvier, les
+          séries démarrent ce jour-là. Pesées, séances et réglages sont gardés.
+        </p>
+      )}
 
       {days.length > 1 && (
         <div className="segmented" role="group" aria-label="Jour à pointer">

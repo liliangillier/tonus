@@ -1,7 +1,9 @@
+import { todayInParis } from '@tonus/core';
 import { useEffect, useState } from 'react';
 import { LoginScreen } from './auth/LoginScreen';
 import { checkSession, registerPasskey, type SessionState } from './auth/session';
 import { useAutoBackup } from './backup/auto';
+import { applyLaunchReset } from './data/launch';
 import { useNow } from './data/useNow';
 import { ProgressScreen } from './progress/ProgressScreen';
 import { useReminderSync } from './push/push';
@@ -75,6 +77,11 @@ export function App() {
   const signedIn = session?.signedIn === true;
   useAutoBackup(signedIn);
   useReminderSync(signedIn);
+  // The first launch of 2027 erases the rodage's test check-ins (checked again each day).
+  const today = todayInParis(now);
+  useEffect(() => {
+    void applyLaunchReset();
+  }, [today]);
 
   const refresh = () => {
     void checkSession().then(setSession);

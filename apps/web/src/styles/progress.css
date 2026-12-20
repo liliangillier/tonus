@@ -391,3 +391,14 @@
   background: var(--primary-soft);
   color: var(--primary);
 }
+
+/* Rodage banner (until 31 December 2026) */
+.rodage {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-field);
+  background: var(--sugar-soft);
+  color: var(--sugar-text);
+  font-size: 13px;
+  line-height: 1.4;
+}
